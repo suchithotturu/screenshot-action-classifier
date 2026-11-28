@@ -1,0 +1,483 @@
+{
+  "settings": {
+    "min_captions": 2,
+    "per_app_cap": 8,
+    "app_screen_keywords": [
+      "login",
+      "log in",
+      "sign in",
+      "signin",
+      "sign up",
+      "signup",
+      "register",
+      "registration",
+      "welcome",
+      "settings",
+      "setting",
+      "preferences",
+      "menu",
+      "password",
+      "home page",
+      "homepage",
+      "home screen"
+    ],
+    "keywords": {
+      "chat": [
+        "chat",
+        "message",
+        "messages",
+        "messaging",
+        "conversation",
+        "inbox",
+        "sms"
+      ],
+      "social_meme": [
+        "feed",
+        "post",
+        "posts",
+        "timeline",
+        "tweet",
+        "tweets",
+        "newsfeed",
+        "social"
+      ],
+      "map_place": [
+        "map",
+        "maps",
+        "location",
+        "directions",
+        "navigation",
+        "route",
+        "nearby"
+      ],
+      "shopping_product": [
+        "product",
+        "products",
+        "cart",
+        "checkout",
+        "shopping",
+        "price",
+        "prices",
+        "store",
+        "buy"
+      ],
+      "article_reading": [
+        "news",
+        "article",
+        "articles",
+        "story",
+        "stories",
+        "blog",
+        "headlines",
+        "reading"
+      ],
+      "receipt_confirmation": [
+        "receipt",
+        "confirmation",
+        "payment",
+        "ticket",
+        "tickets",
+        "booking",
+        "invoice",
+        "order summary",
+        "transaction"
+      ]
+    }
+  },
+  "overlap_screens": 4079,
+  "new_screens": 16365,
+  "variants": {
+    "brief": {
+      "description": "Brief's 6 keyword groups only",
+      "overlap_labeled": 1151,
+      "overlap_coverage": 0.282,
+      "overlap_agreement": 0.434,
+      "precision_vs_masc": {
+        "chat": 0.746,
+        "map_place": 0.923
+      },
+      "masc_screens_pulled_into_target_classes": 576,
+      "pulled_by_label": {
+        "social_meme": {
+          "Welcome": 123,
+          "Login": 106,
+          "Home": 41,
+          "Chat": 23,
+          "Setting": 13,
+          "Map": 1,
+          "Menu": 1
+        },
+        "shopping_product": {
+          "Home": 75,
+          "Welcome": 36,
+          "Login": 17,
+          "Menu": 6,
+          "Setting": 4,
+          "Map": 3,
+          "Chat": 2
+        },
+        "article_reading": {
+          "Home": 38,
+          "Welcome": 25,
+          "Setting": 8,
+          "Menu": 7,
+          "Login": 3,
+          "Chat": 1
+        },
+        "receipt_confirmation": {
+          "Home": 20,
+          "Login": 9,
+          "Welcome": 9,
+          "Map": 2,
+          "Setting": 2,
+          "Menu": 1
+        }
+      },
+      "crosstab": {
+        "Chat": {
+          "article_reading": 1,
+          "chat": 129,
+          "map_place": 0,
+          "receipt_confirmation": 0,
+          "shopping_product": 2,
+          "social_meme": 23
+        },
+        "Home": {
+          "article_reading": 38,
+          "chat": 8,
+          "map_place": 16,
+          "receipt_confirmation": 20,
+          "shopping_product": 75,
+          "social_meme": 41
+        },
+        "Login": {
+          "article_reading": 3,
+          "chat": 6,
+          "map_place": 2,
+          "receipt_confirmation": 9,
+          "shopping_product": 17,
+          "social_meme": 106
+        },
+        "Map": {
+          "article_reading": 0,
+          "chat": 1,
+          "map_place": 371,
+          "receipt_confirmation": 2,
+          "shopping_product": 3,
+          "social_meme": 1
+        },
+        "Menu": {
+          "article_reading": 7,
+          "chat": 5,
+          "map_place": 2,
+          "receipt_confirmation": 1,
+          "shopping_product": 6,
+          "social_meme": 1
+        },
+        "Setting": {
+          "article_reading": 8,
+          "chat": 5,
+          "map_place": 5,
+          "receipt_confirmation": 2,
+          "shopping_product": 4,
+          "social_meme": 13
+        },
+        "Welcome": {
+          "article_reading": 25,
+          "chat": 19,
+          "map_place": 6,
+          "receipt_confirmation": 9,
+          "shopping_product": 36,
+          "social_meme": 123
+        }
+      },
+      "new_screens_per_class": {
+        "shopping_product": 814,
+        "social_meme": 611,
+        "article_reading": 597,
+        "map_place": 368,
+        "chat": 349,
+        "receipt_confirmation": 264
+      },
+      "new_screens_per_class_capped": {
+        "article_reading": 594,
+        "chat": 349,
+        "map_place": 368,
+        "receipt_confirmation": 264,
+        "shopping_product": 730,
+        "social_meme": 611
+      },
+      "new_apps_per_class": {
+        "article_reading": 368,
+        "chat": 305,
+        "map_place": 281,
+        "receipt_confirmation": 163,
+        "shopping_product": 332,
+        "social_meme": 449
+      }
+    },
+    "app_screen_competes": {
+      "description": "+ app_screen keywords; app_screen can win and becomes the label",
+      "overlap_labeled": 3230,
+      "overlap_coverage": 0.792,
+      "overlap_agreement": 0.918,
+      "precision_vs_masc": {
+        "chat": 0.85,
+        "map_place": 0.951,
+        "app_screen": 0.998
+      },
+      "masc_screens_pulled_into_target_classes": 219,
+      "pulled_by_label": {
+        "social_meme": {
+          "Home": 22,
+          "Chat": 20,
+          "Welcome": 17,
+          "Login": 9,
+          "Setting": 4,
+          "Map": 1
+        },
+        "shopping_product": {
+          "Home": 59,
+          "Welcome": 11,
+          "Menu": 4,
+          "Map": 3,
+          "Chat": 2,
+          "Login": 2,
+          "Setting": 1
+        },
+        "article_reading": {
+          "Home": 28,
+          "Welcome": 9,
+          "Menu": 4,
+          "Setting": 2,
+          "Chat": 1
+        },
+        "receipt_confirmation": {
+          "Home": 12,
+          "Welcome": 3,
+          "Map": 2,
+          "Setting": 2,
+          "Login": 1
+        }
+      },
+      "crosstab": {
+        "Chat": {
+          "app_screen": 2,
+          "article_reading": 1,
+          "chat": 125,
+          "map_place": 0,
+          "receipt_confirmation": 0,
+          "shopping_product": 2,
+          "social_meme": 20
+        },
+        "Home": {
+          "app_screen": 386,
+          "article_reading": 28,
+          "chat": 5,
+          "map_place": 14,
+          "receipt_confirmation": 12,
+          "shopping_product": 59,
+          "social_meme": 22
+        },
+        "Login": {
+          "app_screen": 733,
+          "article_reading": 0,
+          "chat": 1,
+          "map_place": 1,
+          "receipt_confirmation": 1,
+          "shopping_product": 2,
+          "social_meme": 9
+        },
+        "Map": {
+          "app_screen": 4,
+          "article_reading": 0,
+          "chat": 1,
+          "map_place": 370,
+          "receipt_confirmation": 2,
+          "shopping_product": 3,
+          "social_meme": 1
+        },
+        "Menu": {
+          "app_screen": 45,
+          "article_reading": 4,
+          "chat": 4,
+          "map_place": 1,
+          "receipt_confirmation": 0,
+          "shopping_product": 4,
+          "social_meme": 0
+        },
+        "Setting": {
+          "app_screen": 517,
+          "article_reading": 2,
+          "chat": 0,
+          "map_place": 0,
+          "receipt_confirmation": 2,
+          "shopping_product": 1,
+          "social_meme": 4
+        },
+        "Welcome": {
+          "app_screen": 788,
+          "article_reading": 9,
+          "chat": 11,
+          "map_place": 3,
+          "receipt_confirmation": 3,
+          "shopping_product": 11,
+          "social_meme": 17
+        }
+      },
+      "new_screens_per_class": {
+        "app_screen": 2112,
+        "shopping_product": 780,
+        "article_reading": 574,
+        "social_meme": 513,
+        "map_place": 337,
+        "chat": 328,
+        "receipt_confirmation": 252
+      },
+      "new_screens_per_class_capped": {
+        "app_screen": 2112,
+        "article_reading": 571,
+        "chat": 328,
+        "map_place": 337,
+        "receipt_confirmation": 252,
+        "shopping_product": 699,
+        "social_meme": 513
+      },
+      "new_apps_per_class": {
+        "app_screen": 1639,
+        "article_reading": 351,
+        "chat": 289,
+        "map_place": 265,
+        "receipt_confirmation": 154,
+        "shopping_product": 324,
+        "social_meme": 387
+      }
+    },
+    "app_screen_blocks": {
+      "description": "+ app_screen keywords; if app_screen wins, the screen gets no label",
+      "overlap_labeled": 755,
+      "overlap_coverage": 0.185,
+      "overlap_agreement": 0.656,
+      "precision_vs_masc": {
+        "chat": 0.85,
+        "map_place": 0.951
+      },
+      "masc_screens_pulled_into_target_classes": 219,
+      "pulled_by_label": {
+        "social_meme": {
+          "Home": 22,
+          "Chat": 20,
+          "Welcome": 17,
+          "Login": 9,
+          "Setting": 4,
+          "Map": 1
+        },
+        "shopping_product": {
+          "Home": 59,
+          "Welcome": 11,
+          "Menu": 4,
+          "Map": 3,
+          "Chat": 2,
+          "Login": 2,
+          "Setting": 1
+        },
+        "article_reading": {
+          "Home": 28,
+          "Welcome": 9,
+          "Menu": 4,
+          "Setting": 2,
+          "Chat": 1
+        },
+        "receipt_confirmation": {
+          "Home": 12,
+          "Welcome": 3,
+          "Map": 2,
+          "Setting": 2,
+          "Login": 1
+        }
+      },
+      "crosstab": {
+        "Chat": {
+          "article_reading": 1,
+          "chat": 125,
+          "map_place": 0,
+          "receipt_confirmation": 0,
+          "shopping_product": 2,
+          "social_meme": 20
+        },
+        "Home": {
+          "article_reading": 28,
+          "chat": 5,
+          "map_place": 14,
+          "receipt_confirmation": 12,
+          "shopping_product": 59,
+          "social_meme": 22
+        },
+        "Login": {
+          "article_reading": 0,
+          "chat": 1,
+          "map_place": 1,
+          "receipt_confirmation": 1,
+          "shopping_product": 2,
+          "social_meme": 9
+        },
+        "Map": {
+          "article_reading": 0,
+          "chat": 1,
+          "map_place": 370,
+          "receipt_confirmation": 2,
+          "shopping_product": 3,
+          "social_meme": 1
+        },
+        "Menu": {
+          "article_reading": 4,
+          "chat": 4,
+          "map_place": 1,
+          "receipt_confirmation": 0,
+          "shopping_product": 4,
+          "social_meme": 0
+        },
+        "Setting": {
+          "article_reading": 2,
+          "chat": 0,
+          "map_place": 0,
+          "receipt_confirmation": 2,
+          "shopping_product": 1,
+          "social_meme": 4
+        },
+        "Welcome": {
+          "article_reading": 9,
+          "chat": 11,
+          "map_place": 3,
+          "receipt_confirmation": 3,
+          "shopping_product": 11,
+          "social_meme": 17
+        }
+      },
+      "new_screens_per_class": {
+        "shopping_product": 780,
+        "article_reading": 574,
+        "social_meme": 513,
+        "map_place": 337,
+        "chat": 328,
+        "receipt_confirmation": 252
+      },
+      "new_screens_per_class_capped": {
+        "article_reading": 571,
+        "chat": 328,
+        "map_place": 337,
+        "receipt_confirmation": 252,
+        "shopping_product": 699,
+        "social_meme": 513
+      },
+      "new_apps_per_class": {
+        "article_reading": 351,
+        "chat": 289,
+        "map_place": 265,
+        "receipt_confirmation": 154,
+        "shopping_product": 324,
+        "social_meme": 387
+      }
+    }
+  }
+}

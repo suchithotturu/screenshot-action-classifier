@@ -17,6 +17,26 @@ MAPPING = {"Chat":"chat", "Map":"map_place", "Setting":"app_screen", "news":"art
 def rank(key):
     return hashlib.sha256(("513/"+key).encode()).hexdigest()
 
+class MascRelease:
+    """MASC from the Kaggle zip (data/raw/masc.zip) or from the same release downloaded from
+    Zenodo and extracted into data/raw/masc/ (Labels.csv, <Topic>/<id>.jpg, MASC_Json/Full/...)."""
+    def __init__(self):
+        self.zip = zipfile.ZipFile(RAW/"masc.zip") if (RAW/"masc.zip").exists() else None
+        self.folder = RAW/"masc"
+        if self.zip is None and not (self.folder/"Labels.csv").exists():
+            raise FileNotFoundError("MASC missing: run research/fetch_public.sh or extract the Zenodo release into data/raw/masc/")
+    def labels(self):
+        text = self.zip.read("Labels.csv").decode() if self.zip else (self.folder/"Labels.csv").read_text()
+        return list(csv.DictReader(io.StringIO(text)))
+    def hierarchy(self, topic, sid):
+        if self.zip:
+            return json.loads(self.zip.read(f"MASC_Json/MASC_Json/Full/{topic}/{sid}.json"))
+        return json.loads((self.folder/"MASC_Json"/"Full"/topic/f"{sid}.json").read_text())
+    def screenshot(self, topic, sid):
+        if self.zip:
+            return self.zip.read(f"MASC_UI/MASC_UI/{topic}/{sid}.jpg")
+        return (self.folder/topic/f"{sid}.jpg").read_bytes()
+
 def prepare():
     index = []
     def add(raw, **src):
@@ -24,25 +44,36 @@ def prepare():
         atomic(DATA/path, raw)
         index.append(dict(path=str(path), **src))
 
-    with zipfile.ZipFile(RAW/"masc.zip") as z:
-        labels = list(csv.DictReader(io.StringIO(z.read("Labels.csv").decode())))
-        unique_ids = Counter(row["Screen Id"] for row in labels)
-        for topic in ("Chat","Map","Setting"):
-            count = Counter()
-            for row in sorted(labels, key=lambda r: rank(r["Screen Id"])):
-                sid = row["Screen Id"]
-                if row["class"] != topic or unique_ids[sid] != 1:
-                    continue
-                tree = json.loads(z.read(f"MASC_Json/MASC_Json/Full/{topic}/{sid}.json"))
-                app = tree.get("activity_name","").split("/")[0]
-                if not app or count[app] >= 8:
-                    continue
-                add(z.read(f"MASC_UI/MASC_UI/{topic}/{sid}.jpg"), id="masc_"+sid, dataset="masc",
-                    rico_id=sid, package=app, source_class=topic, content_type=MAPPING[topic],
-                    is_screenshot=True, license="MIT (MASC release)", url="https://github.com/Ali-Aahmed/MASC-Dataset")
-                count[app] += 1
-                if sum(count.values()) >= 180:
-                    break
+    masc = MascRelease()
+    labels = masc.labels()
+    unique_ids = Counter(row["Screen Id"] for row in labels)
+    for topic in ("Chat","Map","Setting"):
+        count = Counter()
+        for row in sorted(labels, key=lambda r: rank(r["Screen Id"])):
+            sid = row["Screen Id"]
+            if row["class"] != topic or unique_ids[sid] != 1:
+                continue
+            tree = masc.hierarchy(topic, sid)
+            app = tree.get("activity_name","").split("/")[0]
+            if not app or count[app] >= 8:
+                continue
+            add(masc.screenshot(topic, sid), id="masc_"+sid, dataset="masc",
+                rico_id=sid, package=app, source_class=topic, content_type=MAPPING[topic],
+                is_screenshot=True, license="MIT (MASC release)", url="https://github.com/Ali-Aahmed/MASC-Dataset")
+            count[app] += 1
+            if sum(count.values()) >= 180:
+                break
+    # Screen2Words: Rico screens labeled from their 5 human captions (research/screen2words_keywords.py).
+    # Screens MASC already lists are skipped, since MASC's hand labels cover them. The keyword label is
+    # stored as keyword_label, not content_type, so it never becomes a source label; import_public.py
+    # turns it into a machine ("pseudo") label, which trains but is never scored as a test answer.
+    if (RAW/"screen2words"/"data").is_dir():
+        from research.screen2words_keywords import RULE, select
+        for s in select(exclude_ids={row["Screen Id"] for row in labels}):
+            add(s["image"], id="s2w_"+s["screen_id"], dataset="screen2words", rico_id=s["screen_id"],
+                package=s["package"], is_screenshot=True, keyword_label=s["label"], keyword_rule=RULE,
+                keyword_scores=s["scores"], keyword_matched=s["matched"], captions=s["captions"],
+                license="CC-BY-4.0", url="https://huggingface.co/datasets/bevaya/RICO-Screen2Words")
     # Exclude flagged screenshot issues; recover the dominant app resource namespace for grouping only.
     with zipfile.ZipFile(RAW/"enrico-screens.zip") as images, zipfile.ZipFile(RAW/"enrico-hierarchies.zip") as hier:
         with (RAW/"issues.csv").open() as f:

@@ -1,0 +1,87 @@
+{
+  "note": "Same frozen grouped split for both runs. Source-labeled test images are identical. Validation differs (the with-run also validates on keyword labels), so validation scores are not comparable. Keyword-labeled test agreement is against machine labels, not human-checked answers.",
+  "with_screen2words": {
+    "training_id": "e99b6f94e16f0954",
+    "selected": "Linear SVM on fusion_char_hog",
+    "train_counts": {
+      "chat": 376,
+      "map_place": 380,
+      "app_screen": 487,
+      "social_meme": 377,
+      "article_reading": 396,
+      "shopping_product": 327,
+      "receipt_confirmation": 252,
+      "other": 247
+    },
+    "validation_macro_f1": 0.814,
+    "validation_n": 550,
+    "test_source_labeled": {
+      "n": 153,
+      "accuracy": 0.895,
+      "supported_macro_f1": 0.897,
+      "f1_per_class": {
+        "app_screen": 0.824,
+        "article_reading": 0.833,
+        "chat": 0.8,
+        "map_place": 0.923,
+        "other": 1.0,
+        "receipt_confirmation": 1.0
+      }
+    },
+    "test_keyword_labeled": {
+      "n": 430,
+      "agreement": 0.751,
+      "macro_f1": 0.735,
+      "f1_per_class": {
+        "app_screen": 0.761,
+        "article_reading": 0.842,
+        "chat": 0.579,
+        "map_place": 0.862,
+        "receipt_confirmation": 0.676,
+        "shopping_product": 0.818,
+        "social_meme": 0.606
+      }
+    }
+  },
+  "without_screen2words": {
+    "training_id": "65987f12dd77952e",
+    "selected": "Logistic regression on fusion_char_hog",
+    "train_counts": {
+      "chat": 137,
+      "map_place": 139,
+      "app_screen": 131,
+      "article_reading": 46,
+      "other": 247,
+      "receipt_confirmation": 86
+    },
+    "validation_macro_f1": 0.92,
+    "validation_n": 137,
+    "test_source_labeled": {
+      "n": 153,
+      "accuracy": 0.941,
+      "supported_macro_f1": 0.907,
+      "f1_per_class": {
+        "app_screen": 0.88,
+        "article_reading": 0.727,
+        "chat": 0.885,
+        "map_place": 0.947,
+        "other": 1.0,
+        "receipt_confirmation": 1.0
+      }
+    },
+    "test_keyword_labeled": {
+      "n": 430,
+      "agreement": 0.309,
+      "macro_f1": 0.216,
+      "f1_per_class": {
+        "app_screen": 0.457,
+        "article_reading": 0.57,
+        "chat": 0.336,
+        "map_place": 0.15,
+        "receipt_confirmation": 0.0,
+        "shopping_product": 0.0,
+        "social_meme": 0.0
+      }
+    }
+  }
+}

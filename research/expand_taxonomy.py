@@ -3,9 +3,11 @@
 Public UI hierarchy text selects candidates only. Features are extracted from pixels.
 Personal prediction folders and synthetic fixtures are excluded from acquisition.
 """
+import contextlib
 import hashlib
 import json
 import re
+import sys
 import zipfile
 from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
@@ -89,8 +91,11 @@ def import_receipts(c):
     return count
 
 
-def prepare():
-    annotation.model.provenance()
+def prepare(use_qwen=True):
+    """use_qwen=False (--no-qwen): import CORD receipts and relabel flowers as Miscellaneous only.
+    Skips the Qwen pseudo-labeling of extra MASC screens; Screen2Words now supplies those classes."""
+    if use_qwen:
+        annotation.model.provenance()
     c = dataset.connect()
     print("Imported receipt records",import_receipts(c),flush=True)
     with c:
@@ -103,7 +108,7 @@ def prepare():
                 d["labels"]["target_provenance"]["content_type"]={"origin":"source","mapping":"ordinary_flower_photo_to_miscellaneous"}
                 Snapshot.model_validate(d)
                 dataset.put(c,d)
-    queues = candidates(c)
+    queues = candidates(c) if use_qwen else {}
     print("Candidate queues",{k:len(v) for k,v in queues.items()},flush=True)
     quotas = {"shopping_product":60,"social_meme":45}
     counts = Counter(d["labels"]["content_type"] for d in dataset.all_docs(c) if d["labels"]["content_type"] is not None
@@ -111,7 +116,8 @@ def prepare():
     seen = set()
     jobs = []
     attempted = failures = 0
-    with zipfile.ZipFile(store.DATA/"raw/masc.zip") as z, ThreadPoolExecutor(3) as pool:
+    masc_zip = zipfile.ZipFile(store.DATA/"raw/masc.zip") if use_qwen else contextlib.nullcontext()
+    with masc_zip as z, ThreadPoolExecutor(3) as pool:
         while queues and attempted<330:
             target = min(queues,key=lambda k:counts[k]/quotas[k])
             if counts[target]>=quotas[target] or not queues[target]:
@@ -167,9 +173,11 @@ def prepare():
     summary=dict(qwen_images=attempted,pseudo_content_counts=dict(counts),failed_or_abstained=failures,
                  total_records=len(docs),content_counts=dict(Counter(d["labels"]["content_type"] or "unknown" for d in docs)),
                  label_policy="CORD and public mappings provide source labels; additional UI content is local-Qwen pseudo-labeling. No owner intent targets.")
-    atomic(ROOT/"reports/expansion.json",json.dumps(summary,indent=2).encode())
+    # Without Qwen, keep the published Qwen expansion record untouched
+    out = ROOT/("reports/expansion.json" if use_qwen else "reports/screen2words/expansion-no-qwen.json")
+    atomic(out,json.dumps(summary,indent=2).encode())
     print(json.dumps(summary,indent=2),flush=True)
 
 
 if __name__=="__main__":
-    prepare()
+    prepare(use_qwen="--no-qwen" not in sys.argv[1:])

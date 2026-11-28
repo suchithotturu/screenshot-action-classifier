@@ -9,7 +9,14 @@ fetch() {
   [[ "$(shasum -a 256 "$target.part" | cut -d' ' -f1)" == "$digest" ]] || { echo "Source archive changed: $1"; exit 1; }
   mv "$target.part" "$target"
 }
-fetch masc.zip bd2ac80a0a18a36f7aae796bf6b20b96fc502d4c5eddb031deee7f7a071badb7 https://www.kaggle.com/api/v1/datasets/download/alihmed/masc-dataset
+# The Kaggle URL needs a logged-in Kaggle account. If the same MASC release was already
+# downloaded and extracted from Zenodo (doi 10.5281/zenodo.14783065) into data/raw/masc/,
+# prepare_public.py reads that folder instead and the Kaggle zip is skipped.
+if [[ -f data/raw/masc/Labels.csv ]]; then
+  echo "Using the extracted Zenodo MASC copy in data/raw/masc/"
+else
+  fetch masc.zip bd2ac80a0a18a36f7aae796bf6b20b96fc502d4c5eddb031deee7f7a071badb7 https://www.kaggle.com/api/v1/datasets/download/alihmed/masc-dataset
+fi
 fetch flowers.tgz 4c54ace7911aaffe13a365c34f650e71dd5bf1be0a58b464e5a7183e3e595d9c https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz
 fetch enrico-screens.zip 303c3fced6012f54606c32bcc3404a68e7aa2f9b046a298a749b4ba3f68e802d https://userinterfaces.aalto.fi/enrico/resources/screenshots.zip
 fetch enrico-hierarchies.zip 53ead2025053643a077a0a2cf146ceecaf1ed74da83373fb6f22ed565051787b https://userinterfaces.aalto.fi/enrico/resources/hierarchies.zip

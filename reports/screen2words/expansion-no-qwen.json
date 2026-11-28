@@ -1,0 +1,17 @@
+{
+  "qwen_images": 0,
+  "pseudo_content_counts": {},
+  "failed_or_abstained": 0,
+  "total_records": 3975,
+  "content_counts": {
+    "chat": 503,
+    "map_place": 515,
+    "app_screen": 679,
+    "social_meme": 500,
+    "article_reading": 548,
+    "shopping_product": 500,
+    "receipt_confirmation": 370,
+    "other": 360
+  },
+  "label_policy": "CORD and public mappings provide source labels; additional UI content is local-Qwen pseudo-labeling. No owner intent targets."
+}
