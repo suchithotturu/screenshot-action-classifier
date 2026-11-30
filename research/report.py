@@ -204,6 +204,23 @@ def build(study, output):
         "",
         "Supplementation improved the public-domain diagnostic while the team-only model did better on the team holdout. That is evidence of a domain tradeoff on these samples. The public diagnostic covers fewer categories and has a different class mix, so its accuracy should be interpreted separately.",
         "",
+        "### Combined team and public diagnostic",
+        "",
+        "The combined diagnostic pools the existing 61 team predictions and 83 MASC/Enrico predictions. It uses 144 images and requires no additional training. Macro-F1 is recomputed from the pooled predictions.",
+        "",
+        "| Model | Team accuracy | MASC/Enrico accuracy | Combined correct | Combined accuracy | Combined macro-F1 |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name in [a, b]:
+        scores = result["scores"][name]
+        combined = scores["combined_diagnostic"]
+        lines.append(f"| {names[name]} | {scores['team_test']['accuracy']:.1%} | {scores['public_test']['accuracy']:.1%} | {combined['correct']}/{combined['n']} | {combined['accuracy']:.1%} | {combined['macro_f1']:.3f} |")
+    lines += [
+        "",
+        "This pooled summary was added after inspecting the separate results. Public images account for 83/144, or 57.6%, of its composition. Both selected models use exactly the same images. A remains the validation-selected deployment model.",
+        "",
+        "B's stronger pooled result supports broader coverage across these two tested sources. A still performs better on the team collection. Because the selected A and B models use different feature sets, their pooled difference reflects the complete training procedures. The matched-configuration validation comparison above isolates supplementation more directly. Additional screenshots from independently labeled contributors and apps would be needed to assess broader generalization.",
+        "",
         "## 10. Application and verification",
         "",
         "The local application uses the A model trained on 303 development images. Its input has 3,000 word TF-IDF values and 512 CLIP values, totaling 3,512 columns. Miscellaneous is a learned category. The app shows category results, large previews, filtering, pagination, processing errors and CSV export.",

@@ -182,6 +182,12 @@ def evaluate(folder, publish=False):
                                     label=row["label"], prediction=guess, correct=guess == row["label"]))
         print(name, results[name]["team_test"]["correct"], "/", len(test),
               "team test F1", results[name]["team_test"]["macro_f1"], flush=True)
+        combined = [row for row in outputs if row["experiment"] == name]
+        results[name]["combined_diagnostic"] = metrics(
+            [row["label"] for row in combined], [row["prediction"] for row in combined])
+        results[name]["combined_diagnostic"]["interpretation"] = (
+            "Post-hoc pooled summary of team and public holdouts. The source mixture "
+            "determines its meaning; this diagnostic does not select a model.")
     majority = max(CLASSES, key=lambda label: sum(r["label"] == label for r in manifest["rows"]
                                                 if r["partition"] == "development"))
     results["majority_baseline"] = metrics([r["label"] for r in test], [majority]*len(test))
