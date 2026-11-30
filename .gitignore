@@ -9,7 +9,14 @@ exports/
 __pycache__/
 .pytest_cache/
 .DS_Store
-models/
+models/*
+!models/classifier.joblib
+!models/classifier.sha256
+!models/DEPLOYMENT.json
+!models/A_team_only/
+models/A_team_only/*
+!models/A_team_only/classifier.joblib
+!models/A_team_only/classifier.sha256
 demo-unseen*/
 demo-synthetic*/
 samples/

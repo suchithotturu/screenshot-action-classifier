@@ -148,8 +148,12 @@ def intervals(labels, predicted):
                 assumption="Image-level intervals; residual app/contributor clustering is unmeasured.")
 
 
-def evaluate(folder, publish=False):
+def evaluate(folder, publish=False, deployment="validation", reason=""):
     folder = Path(folder)
+    if deployment not in ("validation", "A_team_only", "B_team_plus_public"):
+        raise ValueError("Unknown deployment choice.")
+    if not publish and (deployment != "validation" or reason):
+        raise ValueError("Deployment options require --publish.")
     sys.addaudithook(offline)
     manifest, _ = load_manifest(folder)
     selection = json.loads((folder / "selection.json").read_text())
@@ -187,7 +191,8 @@ def evaluate(folder, publish=False):
             [row["label"] for row in combined], [row["prediction"] for row in combined])
         results[name]["combined_diagnostic"]["interpretation"] = (
             "Post-hoc pooled summary of team and public holdouts. The source mixture "
-            "determines its meaning; this diagnostic does not select a model.")
+            "determines its meaning. Excluded from the original validation selection; "
+            "any later deployment override is recorded separately.")
     majority = max(CLASSES, key=lambda label: sum(r["label"] == label for r in manifest["rows"]
                                                 if r["partition"] == "development"))
     results["majority_baseline"] = metrics([r["label"] for r in test], [majority]*len(test))
@@ -198,8 +203,14 @@ def evaluate(folder, publish=False):
         writer.writeheader()
         writer.writerows(outputs)
     if publish:
-        source = Path(selection["experiments"][selection["preferred"]]["path"])
+        chosen = selection["preferred"] if deployment == "validation" else deployment
+        source = Path(selection["experiments"][chosen]["path"])
         target = DEFAULT_MODEL
         atomic(target, source.read_bytes())
         atomic(target.with_suffix(".sha256"), source.with_suffix(".sha256").read_bytes())
+        save_json(target.parent / "DEPLOYMENT.json", dict(
+            experiment=chosen, validation_selected=selection["preferred"],
+            decision_basis="validation_macro_f1" if deployment == "validation" else "explicit_post_evaluation_choice",
+            reason=reason, manifest_sha256=manifest["manifest_sha256"],
+            model_sha256=hashlib.sha256(source.read_bytes()).hexdigest()))
     return results

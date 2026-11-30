@@ -123,3 +123,35 @@ def test_model_roundtrip_predicts_through_folder_entry(tmp_path, monkeypatch):
     assert first == second
     assert [r["status"] for r in first["items"]] == ["error", "skipped", "ok"]
     assert first["items"][-1]["category"] == CLASSES[0]
+
+
+def test_explicit_deployment_keeps_validation_winner_record(tmp_path, monkeypatch):
+    from classifier import experiment
+    import hashlib
+    fixtures = [dict(status="ok", ocr={"text": label}, numeric=[0.]*15,
+                     embedding=np.eye(512)[i].tolist())
+                for i, label in enumerate(CLASSES)]
+    transform = learning.FeatureTransformer("clip").fit(fixtures)
+    model = learning.classifier("linear_svm", 1.)
+    model.fit(transform.transform(fixtures), CLASSES)
+    paths = {}
+    for name in ("A_team_only", "B_team_plus_public"):
+        path = tmp_path / name / "classifier.joblib"
+        learning.save_model(path, transform, model, {"experiment": name, "training_sha256": []})
+        paths[name] = {"path": str(path)}
+    selection = dict(preferred="A_team_only", manifest_sha256="fixture", experiments=paths)
+    data.save_json(tmp_path/"selection.json", selection)
+    rows = [dict(id=str(i), source="team", partition="test", group=str(i), label=label,
+                 signature={"sha256": hashlib.sha256(str(i).encode()).hexdigest()})
+            for i, label in enumerate(CLASSES)]
+    monkeypatch.setattr(experiment, "load_manifest", lambda path: (dict(rows=rows, manifest_sha256="fixture"), {}))
+    monkeypatch.setattr(experiment, "features_for", lambda rows: {str(i): f for i, f in enumerate(fixtures)})
+    monkeypatch.setattr(experiment, "intervals", lambda *args: {})
+    target = tmp_path/"published/classifier.joblib"
+    monkeypatch.setattr(experiment, "DEFAULT_MODEL", target)
+    experiment.evaluate(tmp_path, publish=True, deployment="B_team_plus_public", reason="Broader tested coverage")
+    assert learning.load_model(target)["metadata"]["experiment"] == "B_team_plus_public"
+    assert json.loads((tmp_path/"selection.json").read_text())["preferred"] == "A_team_only"
+    decision = json.loads((target.parent/"DEPLOYMENT.json").read_text())
+    assert decision["validation_selected"] == "A_team_only"
+    assert decision["decision_basis"] == "explicit_post_evaluation_choice"

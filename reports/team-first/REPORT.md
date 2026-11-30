@@ -4,9 +4,11 @@ Experiment report · November 30, 2026
 
 ## 1. Result and decision
 
-**The validation-selected model is team-only linear SVM using OCR word TF-IDF and frozen CLIP. It correctly classified 53/61 internal-test images (86.9%), with macro-F1 0.767.**
+**The application now deploys Experiment B, trained on team screenshots plus MASC and Enrico. The user selected it after evaluation for broader coverage across the two tested sources. The original cross-validation rule selected Experiment A.**
 
-Adding MASC and Enrico training examples produced 51/61 correct (83.6%), with macro-F1 0.704. Team-only training also had the higher cross-validation mean, 0.812 versus 0.805. That validation result selected the locally installed classifier before test evaluation.
+A correctly classified 53/61 team holdout images (86.9%), with macro-F1 0.767. B correctly classified 51/61 (83.6%), with macro-F1 0.704. Cross-validation means were 0.812 for A and 0.805 for B.
+
+On the pooled 144-image team and public diagnostic, B scored 88.2% accuracy versus A's 72.2%. That post-hoc source mixture motivated the user's deployment preference. It is an exploratory deployment decision. All original splits, fitted models and evaluation scores are preserved.
 
 These are internal-holdout results. The collection was examined in a preceding evaluation, and several categories have only three to five test examples. The results support a working prototype and a comparison on this collection. A new independently collected test batch is needed for a stronger generalization claim.
 
@@ -125,7 +127,7 @@ Within the same words + CLIP, SVM, C=1, text-weight=1 configuration, A scored 0.
 The A winning folds scored 0.873, 0.834, 0.730.
 The B winning folds scored 0.826, 0.859, 0.729.
 
-The difference between the winning validation means is small relative to fold variability. It supports retaining A under the predefined rule. It does not establish that MASC/Enrico supplementation is universally harmful.
+The difference between the winning validation means is small relative to fold variability. The predefined rule selected A. The later user-directed deployment choice of B is recorded separately. These results do not establish that supplementation is universally beneficial or harmful.
 
 ## 8. Internal test results
 
@@ -181,27 +183,29 @@ The combined diagnostic pools the existing 61 team predictions and 83 MASC/Enric
 | A — team only | 86.9% | 61.4% | 104/144 | 72.2% | 0.634 |
 | B — team + MASC/Enrico | 83.6% | 91.6% | 127/144 | 88.2% | 0.810 |
 
-This pooled summary was added after inspecting the separate results. Public images account for 83/144, or 57.6%, of its composition. Both selected models use exactly the same images. A remains the validation-selected deployment model.
+This pooled summary was added after inspecting the separate results. Public images account for 83/144, or 57.6%, of its composition. Both selected models use exactly the same images. A remains the validation winner. The user subsequently chose B for deployment based on the broader tested mixture.
 
 B's stronger pooled result supports broader coverage across these two tested sources. A still performs better on the team collection. Because the selected A and B models use different feature sets, their pooled difference reflects the complete training procedures. The matched-configuration validation comparison above isolates supplementation more directly. Additional screenshots from independently labeled contributors and apps would be needed to assess broader generalization.
 
 ## 10. Application and verification
 
-The local application uses the A model trained on 303 development images. Its input has 3,000 word TF-IDF values and 512 CLIP values, totaling 3,512 columns. Miscellaneous is a learned category. The app shows category results, large previews, filtering, pagination, processing errors and CSV export.
+The application uses the published B model trained on 303 team development images plus 413 public training images, totaling 716 examples. It is linear SVM with 3,000 word TF-IDF values, 1,500 character TF-IDF values, 512 CLIP values and 15 numeric values, totaling 5,027 columns. A is also published as a comparison model. Miscellaneous is a learned category.
+
+The app shows category results, large previews, filtering, pagination, processing errors and CSV export. A fresh checkout includes both fitted models and their checksums. Setup downloads the shared CLIP encoder and installs RapidOCR.
 
 There is no second category decision from OCR rules and no purpose or action inference. The raw model category is the displayed category.
 
-- 9 automated regression tests passed.
-- All 61 predictions through the normal folder-inference entry point matched the frozen evaluation after model reload.
+- 10 automated regression tests passed.
+- Both published artifacts replayed all 144 held-out predictions identically after reload. The default folder-inference entry point reproduced B's 61 team-test predictions.
 - Real-image Streamlit checks covered startup, folder classification, category filtering and the CSV export control.
 - A corrupt image produced a processing error and an unsupported file was skipped.
 - Runtime setup verified the OCR checkpoints, CLIP checkpoint and fitted classifier checksum.
 - Training and evaluation blocked Python network connections. Qwen calls were zero.
 - Dependencies were reduced from 71 installed packages to a pinned 56-package Mac environment. A 59-package Windows lock resolved successfully. Native Windows execution remains unverified.
 
-An initial publication smoke check caught a missing atomic-write import. It was corrected, and evaluation replay and artifact loading were verified. No data split, selected configuration or scoring rule changed after test inspection.
+An initial publication smoke check caught a missing atomic-write import. It was corrected, and evaluation replay and artifact loading were verified. No data split, fitted configuration or scoring rule changed after test inspection. The deployment choice later changed from A to B at the user's request.
 
-The fitted model stays in ignored local storage because its text vocabulary derives from personal screenshots. The branch contains code, deterministic source metadata, the protocol, anonymized assignments, full cross-validation tables and anonymized test predictions. Private images, OCR transcripts, original filenames and fitted vocabulary are excluded from the Git push.
+The user explicitly approved public redistribution of both fitted models, including learned TF-IDF vocabulary from personal screenshots. The branch includes those artifacts and their checksums, code, deterministic source metadata, the protocol, anonymized assignments, full cross-validation tables and anonymized test predictions. Raw images, OCR transcripts and original image filenames remain local.
 
 ## 11. Limitations
 
@@ -212,7 +216,8 @@ The fitted model stays in ignored local storage because its text vocabulary deri
 - MASC source labels describe screen function, which can differ from the team's content interpretation. Enrico reading support is small.
 - Public source styles and personal app styles differ. Style shortcuts remain possible. No causal shortcut-learning intervention was performed.
 - The fixed search can overfit three validation folds. The difference between A and B validation means is small.
-- TF-IDF vocabularies can retain private words, which limits public redistribution of this fitted artifact.
+- Published TF-IDF vocabularies can retain words from personal screenshots. The owner approved redistribution of these fitted artifacts.
+- B was chosen for deployment after evaluation. Its combined score describes the observed mixture and is not an untouched estimate of performance following a predeclared deployment rule.
 
 ## 12. Reproduce and extend
 
@@ -222,6 +227,7 @@ The commands used for this local study were:
 .venv/bin/python -m classifier prepare --team data/personal-study/images --public data/team-first/public-input.json --metadata data/team-first/team-metadata.json --output data/team-first/study
 .venv/bin/python -m classifier train data/team-first/study
 .venv/bin/python -m classifier evaluate data/team-first/study --publish
+.venv/bin/python -m classifier evaluate data/team-first/study --publish --deploy B_team_plus_public --deployment-reason "Broader coverage across the tested collections"
 .venv/bin/python -m pytest -q
 ```
 
@@ -240,3 +246,4 @@ The next confirmatory step is a newly collected, independently labeled batch wit
 - [Anonymized held-out predictions](predictions.csv)
 - [Aggregate test metrics](results.json)
 - [Verification record](verification.json)
+- [Deployment decision](deployment.json)

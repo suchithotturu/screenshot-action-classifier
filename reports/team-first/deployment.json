@@ -1,0 +1,8 @@
+{
+  "experiment": "B_team_plus_public",
+  "validation_selected": "A_team_only",
+  "decision_basis": "explicit_post_evaluation_choice",
+  "reason": "User selected B after evaluation for broader coverage across the tested team and MASC/Enrico collections. This choice is separate from the original validation rule, which selected A.",
+  "manifest_sha256": "8a5d397aa44b35ece07368ad582f2ab42bddd5a98c84e981cc9ac1a7da033d28",
+  "model_sha256": "7edd9c1b827317d979a9bb0a55b7686cf72369aa4625aeb919ee7d663fa7debd"
+}

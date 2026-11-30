@@ -15,7 +15,7 @@ from sklearn.svm import LinearSVC
 from .features import ROOT, VERSION, NUMERIC, atomic
 from .labels import CLASSES
 
-DEFAULT_MODEL = ROOT / "data/team-first/deployed/classifier.joblib"
+DEFAULT_MODEL = ROOT / "models/classifier.joblib"
 
 
 class FeatureTransformer:

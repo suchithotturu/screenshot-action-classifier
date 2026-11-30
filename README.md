@@ -26,7 +26,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 
 Both setups create a project-local Python 3.12 environment and download a checksum-verified CLIP checkpoint. OCR models come with the pinned RapidOCR package. Classification runs locally.
 
-The fitted classifier from this study stays in local ignored storage because its vocabulary was learned from personal screenshots. A fresh checkout can install the runtime, reproduce the study with access to the labeled images, or use a trusted privately shared fitted artifact and its checksum.
+Both fitted classifiers and their SHA-256 checksums are included. A fresh checkout can run classification after setup downloads CLIP and installs RapidOCR.
+
+| Model | Fitted artifact | Deployment role |
+|---|---|---|
+| B — team + MASC/Enrico | models/classifier.joblib | Application default |
+| A — team only | models/A_team_only/classifier.joblib | Comparison model |
+
+B is the user's post-evaluation deployment choice for broader coverage across the tested team and public collections. The original validation rule selected A. [Deployment record](models/DEPLOYMENT.json).
+
+The model owner approved publishing the fitted artifacts, including the TF-IDF vocabulary learned from personal screenshots. Raw screenshots and OCR transcripts remain in local storage.
 
 ## Data
 
@@ -67,7 +76,13 @@ Preparation audits duplicates and labels, keeps previously seen groups in develo
 
 Training fits vocabulary and scaling inside each training fold. Experiment B adds only eligible public training images and excludes public groups related to that fold's validation images. The same fixed search evaluates both experiments. Model selection finishes before holdout evaluation starts.
 
-Evaluation writes results.json and predictions.csv. The --publish option installs the validation-selected classifier under data/team-first/deployed. Test scores never choose the installed model. This collection was inspected before the rebuild, so its reserved subset is an internal holdout.
+Evaluation writes results.json and predictions.csv. The --publish option installs the validation-selected classifier under models/classifier.joblib. An explicit --deploy override records a separate deployment decision without rewriting the validation result. The current B deployment was chosen after inspecting the broader combined diagnostic, so that diagnostic is exploratory. This collection was inspected before the rebuild, so its reserved subset is an internal holdout.
+
+To reproduce the current explicit deployment choice after evaluation:
+
+```bash
+.venv/bin/python -m classifier evaluate data/my-study --publish --deploy B_team_plus_public --deployment-reason "Broader coverage across the tested collections"
+```
 
 ## Classify
 
@@ -75,6 +90,8 @@ Evaluation writes results.json and predictions.csv. The --publish option install
 .venv/bin/python -m classifier predict "/path/to/new-images" --output data/categories.json
 .venv/bin/python -m classifier app
 ```
+
+To use A for a comparison, pass --model models/A_team_only/classifier.joblib to the predict command.
 
 The app accepts a local folder, shows image previews by predicted category and exports a CSV. Processing errors have a separate state. Miscellaneous is a learned category. Every displayed category comes directly from the selected supervised model.
 

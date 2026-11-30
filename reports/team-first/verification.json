@@ -1,5 +1,5 @@
 {
-  "tests_passed": 9,
+  "tests_passed": 10,
   "normal_entry_predictions_replayed": 61,
   "app_checks_passed": true,
   "ocr_clip_checksums_verified": true,
@@ -8,5 +8,9 @@
   "branch": "experiment/team-first-classification",
   "cold_feature_extraction_passed": true,
   "local_server_port": 8514,
-  "supplied_folder_enumeration": 374
+  "supplied_folder_enumeration": 374,
+  "published_model_replay_images_per_model": 144,
+  "default_model": "B_team_plus_public",
+  "explicit_deployment_override_test_passed": true,
+  "clean_checkout_artifact_load_and_inference": true
 }

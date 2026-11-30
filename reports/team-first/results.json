@@ -498,7 +498,7 @@
             "support": 144.0
           }
         },
-        "interpretation": "Post-hoc pooled summary of team and public holdouts. The source mixture determines its meaning; this diagnostic does not select a model."
+        "interpretation": "Post-hoc pooled summary of team and public holdouts. The source mixture determines its meaning. Excluded from the original validation selection; any later deployment override is recorded separately."
       }
     },
     "B_team_plus_public": {
@@ -998,7 +998,7 @@
             "support": 144.0
           }
         },
-        "interpretation": "Post-hoc pooled summary of team and public holdouts. The source mixture determines its meaning; this diagnostic does not select a model."
+        "interpretation": "Post-hoc pooled summary of team and public holdouts. The source mixture determines its meaning. Excluded from the original validation selection; any later deployment override is recorded separately."
       }
     },
     "majority_baseline": {

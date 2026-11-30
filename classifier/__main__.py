@@ -21,7 +21,10 @@ def main():
     train.add_argument("study")
     evaluate = commands.add_parser("evaluate", help="Score the frozen models on reserved data")
     evaluate.add_argument("study")
-    evaluate.add_argument("--publish", action="store_true", help="Install the validation-selected classifier locally")
+    evaluate.add_argument("--publish", action="store_true", help="Install a classifier and record the deployment decision")
+    evaluate.add_argument("--deploy", choices=["validation", "A_team_only", "B_team_plus_public"],
+                          default="validation", help="Explicit deployment override used with --publish")
+    evaluate.add_argument("--deployment-reason", default="")
     predict = commands.add_parser("predict", help="Classify an image folder")
     predict.add_argument("folder")
     predict.add_argument("--model")
@@ -44,7 +47,7 @@ def main():
         print("Validation-selected experiment:", train(args.study))
     elif args.command == "evaluate":
         from .experiment import evaluate
-        evaluate(args.study, publish=args.publish)
+        evaluate(args.study, publish=args.publish, deployment=args.deploy, reason=args.deployment_reason)
     else:
         from .production import predict_folder
         from .data import save_json
