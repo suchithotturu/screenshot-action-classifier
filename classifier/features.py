@@ -3,9 +3,7 @@ import hashlib
 import io
 import json
 import os
-import platform
 import re
-import subprocess
 import tempfile
 import time
 import threading
@@ -22,17 +20,9 @@ from pillow_heif import register_heif_opener
 register_heif_opener()
 ROOT = Path(__file__).resolve().parents[1]
 CLIP_SHA = "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
-OCR_BACKEND = os.getenv("CLASSIFIER_OCR", "vision" if platform.system()=="Darwin" else "rapidocr").lower()
-if OCR_BACKEND not in ("vision", "rapidocr"):
-    raise ValueError("CLASSIFIER_OCR must be vision or rapidocr.")
-OCR = (f"Apple Vision rev3 accurate en-US macOS {platform.mac_ver()[0]}" if OCR_BACKEND=="vision"
-       else "RapidOCR-ONNXRuntime1.4.4/PP-OCRv4-default-cpu-v1")
+OCR_BACKEND = "rapidocr"
+OCR = "RapidOCR-ONNXRuntime1.4.4/PP-OCRv4-default-cpu-v1"
 VERSION = f"v1.2/letterbox224/tiles1800-overlap160/{OCR}/{CLIP_SHA}/ort{ort.__version__}/PIL{PIL.__version__}"
-
-def compatible_version(version):
-    # Cache keys retain the full OS provenance. A different macOS release alone
-    # does not change the fitted vector layout or encoder/preprocessing contract.
-    return re.sub(r"macOS [^/]+", "macOS", version)
 
 NUMERIC = ["words","characters","digits","dates","times","currencies","urls","task_words","buy_words",
            "ocr_coverage","ocr_blocks","width","height","aspect","empty_text"]
@@ -79,25 +69,18 @@ def portable_ocr(thread_id=None):
     return RapidOCR(intra_op_num_threads=2,inter_op_num_threads=1)
 
 def ocr_tile(tile):
-    if OCR_BACKEND=="rapidocr":
-        # RapidOCR's ndarray input uses OpenCV's BGR convention.
-        results,_ = portable_ocr(threading.get_ident())(np.asarray(tile)[:,:,::-1].copy())
-        lines = []
-        for points,text,confidence in results or []:
-            xy = np.asarray(points,dtype=float)
-            lo,hi = xy.min(axis=0),xy.max(axis=0)
-            x,y = np.maximum(lo,0)
-            right,bottom = np.minimum(hi,[tile.width,tile.height])
-            lines.append(dict(text=text,confidence=float(confidence),
-                              box=[float(x/tile.width),float(y/tile.height),
-                                   float(max(0,right-x)/tile.width),float(max(0,bottom-y)/tile.height)]))
-        return lines
-    buf = io.BytesIO()
-    tile.save(buf,"PNG")
-    cmd = subprocess.run([ROOT/".runtime/astra-ocr"],input=buf.getvalue(),capture_output=True,timeout=120)
-    if cmd.returncode:
-        raise RuntimeError("Apple Vision OCR failed. "+cmd.stderr.decode(errors="replace")[:160])
-    return json.loads(cmd.stdout)
+    # RapidOCR's ndarray input uses OpenCV's BGR convention.
+    results, _ = portable_ocr(threading.get_ident())(np.asarray(tile)[:, :, ::-1].copy())
+    lines = []
+    for points, text, confidence in results or []:
+        xy = np.asarray(points, dtype=float)
+        lo, hi = xy.min(axis=0), xy.max(axis=0)
+        x, y = np.maximum(lo, 0)
+        right, bottom = np.minimum(hi, [tile.width, tile.height])
+        lines.append(dict(text=text, confidence=float(confidence),
+                          box=[float(x/tile.width), float(y/tile.height),
+                               float(max(0, right-x)/tile.width), float(max(0, bottom-y)/tile.height)]))
+    return lines
 
 def ocr(im):
     width, height = im.size
@@ -142,16 +125,13 @@ def visual(im):
 def cache_key(digest):
     return hashlib.sha256((digest + VERSION).encode()).hexdigest()
 
-def extract(raw, cache, refresh=False, engineered=False):
+def extract(raw, cache, refresh=False):
     digest = hashlib.sha256(raw).hexdigest()
     key = cache_key(digest)
     path = Path(cache)/(key+".json")
     if path.exists() and not refresh:
         record = json.loads(path.read_bytes())
-        if record["status"] == "ok":
-            if engineered:
-                from .pixels import extract_pixels
-                record["engineered_visual"]=extract_pixels(raw,Path(cache).parent/"pixel-features")
+        if record["status"] == "ok" and record.get("sha256") == digest and record.get("version") == VERSION:
             return record
     im, _ = decode(raw)
     record = dict(cache_key=key, sha256=digest, version=VERSION, status="ok")
@@ -160,7 +140,7 @@ def extract(raw, cache, refresh=False, engineered=False):
         blocks = ocr(im)
         record["ocr"] = dict(status="ok", engine=OCR, languages=["en-US"] if OCR_BACKEND=="vision" else ["en","zh"], blocks=blocks,
                              text="\n".join(b["text"] for b in blocks), cache_key=key)
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
+    except (OSError, ValueError, RuntimeError) as e:
         record["ocr"] = dict(status="failed", engine=OCR, error=str(e), cache_key=key)
     record["ocr_seconds"] = time.perf_counter()-start
     start = time.perf_counter()
@@ -179,7 +159,4 @@ def extract(raw, cache, refresh=False, engineered=False):
     else:
         record["status"] = "failed"
     atomic(path, json.dumps(record, ensure_ascii=False, allow_nan=False).encode())
-    if engineered and record["status"]=="ok":
-        from .pixels import extract_pixels
-        record["engineered_visual"]=extract_pixels(raw,Path(cache).parent/"pixel-features")
     return record

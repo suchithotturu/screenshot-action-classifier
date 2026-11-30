@@ -7,5 +7,5 @@ if not exist ".venv\Scripts\python.exe" (
 )
 set "CLASSIFIER_OCR=rapidocr"
 echo Open http://127.0.0.1:8514 in your browser.
-".venv\Scripts\python.exe" -m classifier app --mode classify
+".venv\Scripts\python.exe" -m classifier app
 pause

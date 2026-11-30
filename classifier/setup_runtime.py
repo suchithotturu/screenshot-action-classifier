@@ -4,9 +4,9 @@ import os
 import tempfile
 from pathlib import Path
 import requests
-from .features import ROOT, CLIP_SHA, OCR_BACKEND, portable_ocr
-from .learning import default_model_path, load_model
-from .schema import NAMES
+from .features import ROOT, CLIP_SHA, portable_ocr
+from .learning import DEFAULT_MODEL, load_model
+from .labels import CLASSES
 
 CLIP_URL = "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/6ef1ebc/onnx/vision_model_quantized.onnx"
 
@@ -32,15 +32,17 @@ def prepare():
         finally:
             if temp is not None:
                 temp.unlink(missing_ok=True)
-    model_path = default_model_path()
-    checksum = (model_path.parent/"classifier.sha256").read_text().split()[0]
+    model_path = DEFAULT_MODEL
+    portable_ocr()
+    if not model_path.exists():
+        print("OCR and CLIP are ready. Prepare your labeled data, train, and evaluate with --publish.")
+        return
+    checksum = model_path.with_suffix(".sha256").read_text().strip()
     if hashlib.sha256(model_path.read_bytes()).hexdigest()!=checksum:
         raise ValueError("Fitted classifier checksum mismatch. Restore it from the repository.")
-    if OCR_BACKEND=="rapidocr":
-        portable_ocr()
     bundle = load_model()
-    assert set(bundle["tasks"]["content_type"]["model"].classes_)==set(NAMES)
-    print(f"Eight-category model ready with {OCR_BACKEND} OCR. Qwen is not required.")
+    assert list(bundle["model"].classes_) == CLASSES
+    print("Eight-category classifier ready with RapidOCR.")
 
 
 if __name__=="__main__":

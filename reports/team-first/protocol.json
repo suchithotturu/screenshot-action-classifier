@@ -1,0 +1,38 @@
+{
+  "manifest_sha256": "8a5d397aa44b35ece07368ad582f2ab42bddd5a98c84e981cc9ac1a7da033d28",
+  "seed": 513,
+  "experiments": [
+    "A_team_only",
+    "B_team_plus_public"
+  ],
+  "primary_metric": "Mean of three team-validation macro-F1 scores",
+  "test_role": "Internal holdout; collection was examined in a preceding evaluation",
+  "label_policy": "Team folder labels and deterministic MASC/Enrico source mappings",
+  "feature_conditions": [
+    "words",
+    "clip",
+    "word_clip",
+    "word_char_clip",
+    "word_char_clip_numeric"
+  ],
+  "algorithms": [
+    "logistic_regression",
+    "linear_svm"
+  ],
+  "regularization_C": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "text_block_weights": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "numeric_weight": 0.25,
+  "character_relative_weight": 0.5,
+  "public_weight": "Base public mass is 0.5 times team training mass, then balance classes and normalize total weight to team training count.",
+  "tie_break": "Mean macro-F1, smaller standard deviation, fewer columns, fixed candidate order",
+  "deployment": "Choose A or B by validation only, refit on development rows; keep test excluded",
+  "unsupported_claims": "No independent new test, no owner intent, no calibrated confidence, no complete contributor isolation"
+}

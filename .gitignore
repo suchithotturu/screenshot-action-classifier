@@ -10,15 +10,6 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 models/
-!models/
-models/*
-!models/classifier.joblib
-!models/MODEL_CARD.md
-!models/classifier.sha256
-!models/rapidocr/
-models/rapidocr/*
-!models/rapidocr/classifier.joblib
-!models/rapidocr/classifier.sha256
 demo-unseen*/
 demo-synthetic*/
 samples/

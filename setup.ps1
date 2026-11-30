@@ -19,4 +19,4 @@ if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 & .\.venv\Scripts\python.exe -m classifier.setup_runtime
 if ($LASTEXITCODE -ne 0) { throw 'Model setup failed.' }
 Write-Host 'Ready. Double-click Launch-Windows.cmd, or run:'
-Write-Host '.\.venv\Scripts\python.exe -m classifier app --mode classify'
+Write-Host '.\.venv\Scripts\python.exe -m classifier app'
