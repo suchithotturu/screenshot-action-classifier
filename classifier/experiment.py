@@ -155,7 +155,7 @@ def evaluate(folder, publish=False, deployment="validation", reason=""):
     if not publish and (deployment != "validation" or reason):
         raise ValueError("Deployment options require --publish.")
     sys.addaudithook(offline)
-    manifest, _ = load_manifest(folder)
+    manifest, protocol = load_manifest(folder)
     selection = json.loads((folder / "selection.json").read_text())
     if selection["manifest_sha256"] != manifest["manifest_sha256"]:
         raise ValueError("The selected models belong to a different split.")
@@ -164,12 +164,16 @@ def evaluate(folder, publish=False, deployment="validation", reason=""):
     # Public diagnostics exclude groups present in either model's development training.
     fitting_groups = {r["group"] for r in manifest["rows"] if r["partition"] in ("development", "supplement")}
     public = [r for r in public if r["group"] not in fitting_groups]
+    for name, rows in [("team_test", test), ("public_test", public)]:
+        expected = protocol.get("evaluation_counts", {}).get(name, len(rows))
+        if expected != len(rows):
+            raise ValueError("Evaluation membership differs from the frozen protocol.")
     features = features_for(test + public)
     results, outputs = {}, []
     for name, fitted in selection["experiments"].items():
         bundle = load_model(fitted["path"])
         trained = set(bundle["metadata"]["training_sha256"])
-        if trained & {r["signature"]["sha256"] for r in test}:
+        if trained & {r["signature"]["sha256"] for r in test + public}:
             raise AssertionError("A test image entered training.")
         results[name] = {}
         for partition, rows in [("team_test", test), ("public_test", public)]:
@@ -184,15 +188,25 @@ def evaluate(folder, publish=False, deployment="validation", reason=""):
             for row, guess in zip(rows, predicted):
                 outputs.append(dict(experiment=name, partition=partition, id=row["id"],
                                     label=row["label"], prediction=guess, correct=guess == row["label"]))
+        reviewed_ids = {r["id"] for r in public if r.get("cohort") == "reviewed_expansion"}
+        if reviewed_ids:
+            predictions = [r for r in outputs if r["experiment"] == name]
+            for cohort, members in [
+                ("public_legacy", [r for r in predictions if r["partition"] == "public_test" and r["id"] not in reviewed_ids]),
+                ("public_reviewed", [r for r in predictions if r["id"] in reviewed_ids]),
+                ("legacy_combined_diagnostic", [r for r in predictions if r["id"] not in reviewed_ids]),
+            ]:
+                if members:
+                    results[name][cohort] = metrics([r["label"] for r in members], [r["prediction"] for r in members])
         print(name, results[name]["team_test"]["correct"], "/", len(test),
               "team test F1", results[name]["team_test"]["macro_f1"], flush=True)
         combined = [row for row in outputs if row["experiment"] == name]
         results[name]["combined_diagnostic"] = metrics(
             [row["label"] for row in combined], [row["prediction"] for row in combined])
-        results[name]["combined_diagnostic"]["interpretation"] = (
+        results[name]["combined_diagnostic"]["interpretation"] = protocol.get("combined_interpretation", (
             "Post-hoc pooled summary of team and public holdouts. The source mixture "
             "determines its meaning. Excluded from the original validation selection; "
-            "any later deployment override is recorded separately.")
+            "any later deployment override is recorded separately."))
     majority = max(CLASSES, key=lambda label: sum(r["label"] == label for r in manifest["rows"]
                                                 if r["partition"] == "development"))
     results["majority_baseline"] = metrics([r["label"] for r in test], [majority]*len(test))

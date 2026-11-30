@@ -1,0 +1,33 @@
+{
+  "app_default": "expanded B",
+  "previous_B_preserved": true,
+  "reason": "User-authorized broader-coverage preference; improvement on expanded mixture with documented regressions",
+  "candidate_models": {
+    "A_team_only": {
+      "replayed_predictions": 164,
+      "model_sha256": "51672301241a2bc96fbee5de66982c299cb5c983c8aec0936939d57238125cc3",
+      "training_n": 303
+    },
+    "B_team_plus_public": {
+      "replayed_predictions": 164,
+      "model_sha256": "178cfd83839c067431f4ef33ccd15978dafecbfc89c08f9bafcfdd7177575237",
+      "training_n": 776
+    }
+  },
+  "current_default": {
+    "experiment": "B_team_plus_public",
+    "validation_selected": "A_team_only",
+    "decision_basis": "explicit_post_evaluation_choice",
+    "reason": "Broader-coverage prototype preference: new public shopping/social accuracy 40% to 80% and expanded mixed accuracy 82.3% to 84.1%; team accuracy decreases 83.6% to 82.0%. Previous B retained. This is an explicit post-evaluation deployment tradeoff, not validation selection or proof of universal generalization.",
+    "manifest_sha256": "838860d1b4a05330efbd18b91e8f61af60b829176a8d4fb7ae4135b9fcb31851",
+    "model_sha256": "178cfd83839c067431f4ef33ccd15978dafecbfc89c08f9bafcfdd7177575237"
+  },
+  "previous_default": {
+    "experiment": "B_team_plus_public",
+    "validation_selected": "A_team_only",
+    "decision_basis": "explicit_post_evaluation_choice",
+    "reason": "User selected B after evaluation for broader coverage across the tested team and MASC/Enrico collections. This choice is separate from the original validation rule, which selected A.",
+    "manifest_sha256": "8a5d397aa44b35ece07368ad582f2ab42bddd5a98c84e981cc9ac1a7da033d28",
+    "model_sha256": "7edd9c1b827317d979a9bb0a55b7686cf72369aa4625aeb919ee7d663fa7debd"
+  }
+}

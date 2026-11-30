@@ -1,45 +1,77 @@
 # Screenshot classification
 
-This branch contains two controlled supervised-learning experiments and one category-only application. It uses RapidOCR, a frozen CLIP image encoder, logistic regression and linear SVM.
+A local prototype that organizes saved screenshots into **eight categories approximating intention**. Products can be revisited for comparison, receipts kept for reference, and social or entertainment content found again later. The supervised target is the screenshot category; we do not predict a person's private intent.
 
-- **Experiment A** learns from labeled team screenshots.
-- **Experiment B** adds source-labeled MASC and Enrico training images.
-- Both use the same team cross-validation folds and internal holdout.
+The app uses local RapidOCR text extraction, a frozen CLIP image encoder, and a trained linear classifier. Choose a folder, classify images, browse category previews, and export CSV. There are no Qwen calls during preparation of the approved batch, training, or classification.
 
-[Read the complete experiment report](reports/team-first/REPORT.md).
+## Current development run
 
-## Setup
+[Read the detailed data-to-results report](reports/reviewed-public/REPORT.md).
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then clone this branch.
+We compare two ways of constructing the prototype:
+
+- **A: specialist** — trained on 303 team development screenshots.
+- **B: broader training** — the same team data plus 473 public training images, totaling 776.
+
+Both use the same frozen team folds, feature search, algorithms, and weighting rules. From the 80 approved shopping/social screenshots, 30 per category enter training and 10 per category are reserved for evaluation, with whole known app identities kept together. All original study assignments are preserved.
+
+| New run | Team test: 61 | Public test: 103 | Mixed test: 164 | Mixed macro-F1 |
+|---|---:|---:|---:|---:|
+| A | 86.9% | 66.0% | 73.8% | 0.660 |
+| B | 82.0% | 85.4% | 84.1% | 0.757 |
+
+A remains the team-validation winner. **This branch deploys expanded B for broader tested coverage**, matching the project's goal. Compared on the same evaluation images, it improves the new shopping/social public subset from 40% to 80% versus the previous B, but loses one correct team prediction and regresses on the old public collection. The full report preserves those tradeoffs. This is an explicit post-evaluation deployment decision, not proof of universal or unseen-app generalization.
+
+The 61 team images are an internal test, not a validation set for choosing configurations. They have been inspected and evaluated during earlier development. Team app metadata is incomplete. Public images comprise 62.8% of the mixed diagnostic, so that score depends on the chosen mixture.
+
+[Previous run and results](reports/team-first/REPORT.md) · [New split audit](reports/reviewed-public/extension-audit.json) · [Deployment record](models/DEPLOYMENT.json)
+
+## Setup and run
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then clone this branch:
 
 ```bash
-git clone --branch experiment/team-first-classification https://github.com/suchithotturu/screenshot-action-classifier.git
+git clone --branch experiment/reviewed-public-expansion https://github.com/suchithotturu/screenshot-action-classifier.git
 cd screenshot-action-classifier
 ./setup.sh
 ```
 
-Windows x64 setup uses PowerShell.
+Windows x64 setup uses PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-Both setups create a project-local Python 3.12 environment and download a checksum-verified CLIP checkpoint. OCR models come with the pinned RapidOCR package. Classification runs locally.
+Launch with `Launch.command` on Mac or `Launch-Windows.cmd` on Windows, or run:
 
-Both fitted classifiers and their SHA-256 checksums are included. A fresh checkout can run classification after setup downloads CLIP and installs RapidOCR.
+```bash
+.venv/bin/python -m classifier app
+.venv/bin/python -m classifier predict "/path/to/screenshots" --output data/categories.json
+```
 
-| Model | Fitted artifact | Deployment role |
-|---|---|---|
-| B — team + MASC/Enrico | models/classifier.joblib | Application default |
-| A — team only | models/A_team_only/classifier.joblib | Comparison model |
+On Windows, replace `.venv/bin/python` with `.venv\Scripts\python.exe`. Both setups install pinned dependencies and download a checksum-verified CLIP checkpoint. OCR models come with the pinned RapidOCR package. Classification then runs locally. Native Windows execution has not been tested in this run.
 
-B is the user's post-evaluation deployment choice for broader coverage across the tested team and public collections. The original validation rule selected A. [Deployment record](models/DEPLOYMENT.json).
+## Included fitted models
 
-The model owner approved publishing the fitted artifacts, including the TF-IDF vocabulary learned from personal screenshots. Raw screenshots and OCR transcripts remain in local storage.
+| Artifact | Role |
+|---|---|
+| `models/classifier.joblib` | Expanded B; this branch's app default |
+| `models/reviewed-public/A_team_only/classifier.joblib` | New A; specialist comparison |
+| `models/reviewed-public/B_team_plus_public/classifier.joblib` | New B; same bytes as default |
+| `models/previous_B/classifier.joblib` | Previous B; original coverage comparison |
+| `models/A_team_only/classifier.joblib` | Previous A; identical predictions to new A |
 
-## Data
+Every fitted model has a SHA-256 sidecar. To compare the previous B:
 
-Use a directory containing category subfolders. Accepted names are the stable IDs below or their displayed names. Any folder named Raw is excluded during preparation.
+```bash
+.venv/bin/python -m classifier predict "/path/to/screenshots" --model models/previous_B/classifier.joblib
+```
+
+The user approved publication of fitted artifacts, including learned TF-IDF vocabulary. Raw team screenshots, personal filenames, and OCR transcripts remain local. Public screenshot bytes also remain local; the frozen source inventories and archive extraction code are included.
+
+## Categories and data
+
+Use category subfolders named with these IDs or their displayed names. Any `Raw` folder is excluded.
 
 | Folder ID | Category |
 |---|---|
@@ -52,67 +84,52 @@ Use a directory containing category subfolders. Accepted names are the stable ID
 | app_screen | App screens |
 | other | Miscellaneous |
 
-An optional metadata JSON maps relative filenames to an original filename, a previously_seen boolean and an optional group ID. Known related images should share a group ID. Existing filename package hashes also group related captures. Unknown app and contributor identities remain a limitation.
+[Original public inventory](research/public_sources.csv) fixes the original MASC/Enrico source mappings. [Reviewed public inventory](research/reviewed_public.csv) records approved image-specific product/social labels, original source labels, app identities, archive members, byte hashes, and frozen train/test assignments. MASC List/Home/Profile and Enrico MediaPlayer are not globally remapped to those categories.
 
-Public sources use fixed source categories and frozen historical partitions listed in [public_sources.csv](research/public_sources.csv). Supply the original MASC archive and Enrico screenshot archive locally, then extract the selected images.
+Optional team metadata maps relative filenames to `original_name`, `previously_seen`, and a `group` identifier. Known related captures should share a group. Source metadata is used for provenance and grouping; classifier input features come from pixels.
+
+## Reproduce preparation, training, and evaluation
+
+Exact reproduction requires the private team collection and its prepared base study. Public metadata alone cannot reconstruct private training inputs. All fitted weights needed for inference are included.
+
+Acquire the original source archives described in [THIRD_PARTY.md](THIRD_PARTY.md) as `data/raw/masc.zip` and `data/raw/enrico-screens.zip`. To construct a baseline using your own labeled folder:
 
 ```bash
 .venv/bin/python -m research.prepare_sources --raw data/raw --output data/public-sources
+.venv/bin/python -m classifier prepare --team "/path/to/labeled-screenshots" --public data/public-sources/public-input.json --output data/my-base-study
 ```
 
-Required archive names are masc.zip and enrico-screens.zip. Source links and attribution are in [THIRD_PARTY.md](THIRD_PARTY.md).
-
-## Prepare, train and evaluate
+For our exact frozen base, the expanded run uses:
 
 ```bash
-.venv/bin/python -m classifier prepare --team "/path/to/labeled-screenshots" --public data/public-sources/public-input.json --output data/my-study
-.venv/bin/python -m classifier train data/my-study
-.venv/bin/python -m classifier evaluate data/my-study --publish
-```
-
-On Windows, use .venv\Scripts\python.exe in these commands.
-
-Preparation audits duplicates and labels, keeps previously seen groups in development, reserves about one fifth of eligible fresh groups and assigns three development folds. It rejects a split without category support. A prepared study directory cannot be silently overwritten.
-
-Training fits vocabulary and scaling inside each training fold. Experiment B adds only eligible public training images and excludes public groups related to that fold's validation images. The same fixed search evaluates both experiments. Model selection finishes before holdout evaluation starts.
-
-Evaluation writes results.json and predictions.csv. The --publish option installs the validation-selected classifier under models/classifier.joblib. An explicit --deploy override records a separate deployment decision without rewriting the validation result. The current B deployment was chosen after inspecting the broader combined diagnostic, so that diagnostic is exploratory. This collection was inspected before the rebuild, so its reserved subset is an internal holdout.
-
-To reproduce the current explicit deployment choice after evaluation:
-
-```bash
-.venv/bin/python -m classifier evaluate data/my-study --publish --deploy B_team_plus_public --deployment-reason "Broader coverage across the tested collections"
-```
-
-## Classify
-
-```bash
-.venv/bin/python -m classifier predict "/path/to/new-images" --output data/categories.json
-.venv/bin/python -m classifier app
-```
-
-To use A for a comparison, pass --model models/A_team_only/classifier.joblib to the predict command.
-
-The app accepts a local folder, shows image previews by predicted category and exports a CSV. Processing errors have a separate state. Miscellaneous is a learned category. Every displayed category comes directly from the selected supervised model.
-
-## Code map
-
-| Module | Responsibility |
-|---|---|
-| classifier/labels.py | Eight categories and deterministic public-source mappings |
-| classifier/data.py | Image audit, duplicate/app grouping and frozen splits |
-| classifier/features.py | Pixel-derived OCR, CLIP and numeric measurements |
-| classifier/learning.py | Train-fitted transforms, weighting and fitted artifacts |
-| classifier/experiment.py | Cross-validation, selection and held-out evaluation |
-| classifier/production.py | Normal category-only inference |
-| app.py | Folder classification and result browsing |
-
-The earlier annotation, owner-purpose, action-routing, synthetic-generation and legacy inbox implementations are retained in the history of main. [Historical version](https://github.com/suchithotturu/screenshot-action-classifier/tree/c6c07c921d64ac16ecc9b2829b3361899ba6ec3f).
-
-## Verification
-
-```bash
+.venv/bin/python -m research.extend_public --base-study data/team-first/study --raw data/raw --output data/reviewed-public/study
+.venv/bin/python -m classifier train data/reviewed-public/study
+.venv/bin/python -m classifier evaluate data/reviewed-public/study
 .venv/bin/python -m pytest -q
 ```
 
-Tests cover split isolation, validation-only vocabulary exclusion, sample weights, manifest integrity, source-label provenance, OCR coordinates, file links and model reload through the inference entry point.
+The extension fails on incompatible app reservations or duplicate images; it never changes existing assignments to make additions fit. For a different personal base, use a new output directory and review any collision instead of altering the frozen experiment. Preparation cannot silently overwrite an existing study.
+
+Training fits vocabulary/scaling within each fold, removes public rows related to that fold's validation groups, and runs 66 configurations per strategy. The same RapidOCR/CLIP extractor and saved transforms serve inference. Training and evaluation block Python network connections.
+
+`evaluate` without `--publish` writes results without changing the app default. An explicit deployment override records the validation winner separately. This branch's deployment command was:
+
+```bash
+.venv/bin/python -m classifier evaluate data/reviewed-public/study --publish --deploy B_team_plus_public --deployment-reason "Broader tested coverage with documented regressions; previous B retained"
+```
+
+## Code and verification
+
+| Module | Responsibility |
+|---|---|
+| `classifier/data.py` | Label provenance, duplicate/group audit, frozen data |
+| `research/extend_public.py` | Append approved public images without changing the base split |
+| `classifier/features.py` | Pixel-derived OCR, CLIP, and 15 numeric measurements |
+| `classifier/learning.py` | Training-fitted transforms, sample weights, LR/SVM, saved artifacts |
+| `classifier/experiment.py` | Common A/B search and reserved evaluation |
+| `classifier/production.py`, `app.py` | Folder inference and category browsing |
+| `research/report.py` | Generate the prototype-development report from measured outputs |
+
+Sixteen regression tests passed. Both new artifacts replayed all 164 saved evaluation predictions after reload; new A matched previous A on those images. Real-image folder and Streamlit checks cover classification, category filtering, CSV control, corrupt-image errors, and unsupported-file handling. [Verification record](reports/reviewed-public/verification.json).
+
+The presentation, main branch, and previous experiment branch were left unchanged. Earlier annotation, synthetic-data, and other development attempts remain in historical commits.

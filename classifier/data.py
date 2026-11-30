@@ -91,12 +91,18 @@ def public_rows(path):
     records = []
     for row in json.loads(Path(path).read_text()):
         key = (row["source"], row["source_label"])
-        if key not in SOURCE_MAP:
-            raise ValueError("Unsupported public source mapping: " + str(key))
-        if row.get("label_origin") != "source_mapping" or row["label"] != SOURCE_MAP[key]:
+        reviewed = row.get("label_origin") == "human_reviewed"
+        if reviewed:
+            if (row["source"] not in {"masc", "enrico"} or row["label"] not in CLASSES
+                    or row.get("review_status") != "approved" or not row.get("reviewer")
+                    or not re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", ""))):
+                raise ValueError("Reviewed public records require approval, reviewer, category and image hash.")
+        elif key not in SOURCE_MAP or row.get("label_origin") != "source_mapping" or row["label"] != SOURCE_MAP[key]:
             raise ValueError("Public records require the original source mapping.")
         image = Path(row["path"])
         image = image if image.is_absolute() else ROOT / "data" / image
+        if reviewed and hashlib.sha256(image.read_bytes()).hexdigest() != row["sha256"]:
+            raise ValueError("Reviewed public image does not match its approved hash.")
         records.append({
             **row, "id": "public:" + row["id"], "path": str(image.resolve(strict=True)),
             "previously_seen": False,

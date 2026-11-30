@@ -1,0 +1,17 @@
+{
+  "base_rows": 942,
+  "added_rows": 80,
+  "original_assignments_preserved": true,
+  "reviewed_counts": {
+    "shopping_product/train": 30,
+    "shopping_product/test_public": 10,
+    "social_meme/train": 30,
+    "social_meme/test_public": 10
+  },
+  "evaluation_counts": {
+    "team_test": 61,
+    "public_test": 103
+  },
+  "no_duplicate_matches": true,
+  "no_known_training_evaluation_app_overlap": true
+}

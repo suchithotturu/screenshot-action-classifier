@@ -17,6 +17,8 @@ models/*
 models/A_team_only/*
 !models/A_team_only/classifier.joblib
 !models/A_team_only/classifier.sha256
+!models/reviewed-public/
+!models/previous_B/
 demo-unseen*/
 demo-synthetic*/
 samples/

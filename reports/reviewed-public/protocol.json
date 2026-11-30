@@ -1,0 +1,49 @@
+{
+  "manifest_sha256": "838860d1b4a05330efbd18b91e8f61af60b829176a8d4fb7ae4135b9fcb31851",
+  "seed": 513,
+  "experiments": [
+    "A_team_only",
+    "B_team_plus_public"
+  ],
+  "primary_metric": "Mean of three team-validation macro-F1 scores",
+  "test_role": "Internal holdout; collection was examined in a preceding evaluation",
+  "label_policy": "Supplied team folders, original source mappings, and user-approved image-specific public labels",
+  "feature_conditions": [
+    "words",
+    "clip",
+    "word_clip",
+    "word_char_clip",
+    "word_char_clip_numeric"
+  ],
+  "algorithms": [
+    "logistic_regression",
+    "linear_svm"
+  ],
+  "regularization_C": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "text_block_weights": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "numeric_weight": 0.25,
+  "character_relative_weight": 0.5,
+  "public_weight": "Base public mass is 0.5 times team training mass, then balance classes and normalize total weight to team training count.",
+  "tie_break": "Mean macro-F1, smaller standard deviation, fewer columns, fixed candidate order",
+  "deployment": "Validation selects each A/B configuration. Preserve the existing application default while assessing this run.",
+  "unsupported_claims": "No independent new test, no owner intent, no calibrated confidence, no complete contributor isolation",
+  "project_goal": "Working screenshot classifier with eight content categories approximating intention",
+  "comparison": "A specialist trained on team images; B trained on team plus compatible public images",
+  "parent_manifest_sha256": "8a5d397aa44b35ece07368ad582f2ab42bddd5a98c84e981cc9ac1a7da033d28",
+  "original_assignments_preserved": true,
+  "reviewed_split_policy": "Frozen before fitting; whole known app identities; new evaluation apps absent from known base training groups",
+  "combined_interpretation": "Prespecified pooled internal diagnostic. Its composition is fixed before this run's fitting; it measures coverage on this tested mixture, not universal or unseen-app generalization.",
+  "reviewed_inventory_sha256": "d097d6c481ded6b16698119be58039020c22a7e00965ec491b1892f4f00633ad",
+  "evaluation_counts": {
+    "team_test": 61,
+    "public_test": 103
+  }
+}
