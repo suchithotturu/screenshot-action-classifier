@@ -47,6 +47,7 @@ def append_reviewed(base, protocol, additions):
         if (split == "test_public" and group in fitting_groups
                 or split == "train" and group in reserved_groups):
             raise ValueError("Reviewed app overlaps an incompatible frozen partition.")
+        # Reject collisions with the frozen base or an earlier approved addition.
         signature = image_signature(Path(row["path"]).read_bytes())
         if any(similar(signature, old["signature"]) for old in rows):
             raise ValueError("Reviewed image duplicates an existing or added image.")
@@ -76,6 +77,7 @@ def append_reviewed(base, protocol, additions):
 
 
 def prepare(base_study, raw, output, inventory):
+    """Verify approved archive images and append them to an existing frozen study."""
     output, raw, inventory = Path(output), Path(raw), Path(inventory)
     if output.exists():
         raise ValueError("Choose a new output directory; prepared studies are immutable.")

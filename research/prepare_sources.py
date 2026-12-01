@@ -11,11 +11,13 @@ from classifier.labels import SOURCE_MAP
 
 
 def prepare(raw, output):
+    """Extract the fixed public inventory and map source categories to project labels."""
     raw, output = Path(raw), Path(output)
     rows = list(csv.DictReader((ROOT/"research/public_sources.csv").open()))
     index = []
     with zipfile.ZipFile(raw/"masc.zip") as masc, zipfile.ZipFile(raw/"enrico-screens.zip") as enrico:
         for row in rows:
+            # Source labels provide supervised targets. They are not input features.
             label = SOURCE_MAP[(row["source"], row["source_label"])]
             sid = row["id"].split("_", 1)[1]
             payload = (masc.read(f"MASC_UI/MASC_UI/{row['source_label']}/{sid}.jpg")

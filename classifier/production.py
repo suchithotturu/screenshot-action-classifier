@@ -9,15 +9,18 @@ from .learning import load_model
 
 
 def predict_image(bundle, raw):
+    """Apply local feature extraction and the saved transform to predict one category."""
     features = extract(raw, ROOT / "data/features")
     if features["status"] != "ok":
         raise RuntimeError("OCR or image feature extraction failed.")
+    # The saved vocabulary and scaling define exactly the columns seen in training.
     matrix = bundle["transform"].transform([features])
     category = str(bundle["model"].predict(matrix)[0])
     return dict(category=category, category_name=NAMES[category])
 
 
 def predict_folder(folder, model_path=None, progress=None):
+    """Load the fitted model once and return category results or per-file errors."""
     root = Path(folder).expanduser().resolve(strict=True)
     if not root.is_dir():
         raise ValueError("Choose an image folder.")

@@ -21,6 +21,7 @@ def save_json(path, value):
 
 
 class Groups:
+    """Track connected duplicate images and known app groups before splitting."""
     def __init__(self, ids):
         self.parent = {key: key for key in ids}
 
@@ -36,6 +37,7 @@ class Groups:
 
 
 def image_signature(raw):
+    """Describe exact bytes, decoded pixels, and coarse appearance for duplicate checks."""
     image, _ = decode(raw)
     small = np.asarray(image.convert("L").resize((9, 8), Image.Resampling.LANCZOS))
     return {
@@ -48,6 +50,7 @@ def image_signature(raw):
 
 
 def similar(first, second):
+    """Flag exact duplicates or very similar images using fixed visual thresholds."""
     if first["sha256"] == second["sha256"] or first["pixels"] == second["pixels"]:
         return True
     ratio = first["width"] / first["height"] / (second["width"] / second["height"])
@@ -60,6 +63,7 @@ def similar(first, second):
 
 
 def folder_rows(folder, metadata):
+    """Read team category folders as labels and retain optional grouping metadata."""
     root = Path(folder).expanduser().resolve(strict=True)
     records, excluded = [], []
     for path in sorted(root.rglob("*")):
@@ -88,6 +92,7 @@ def folder_rows(folder, metadata):
 
 
 def public_rows(path):
+    """Validate public labels against source mappings or approved image reviews."""
     records = []
     for row in json.loads(Path(path).read_text()):
         key = (row["source"], row["source_label"])
@@ -142,6 +147,7 @@ def partition_team(team):
 
 
 def prepare(folder, public_manifest, metadata_path, output):
+    """Audit labels and duplicates, assign grouped splits, and freeze the study protocol."""
     output = Path(output)
     if (output / "manifest.json").exists():
         raise ValueError("Prepared split already exists. Reuse it for fitting or choose a new output directory.")
@@ -154,6 +160,7 @@ def prepare(folder, public_manifest, metadata_path, output):
         except (OSError, ValueError) as error:
             excluded.append({"id": row["id"], "reason": "Decode failed: " + str(error)})
     rows = [r for r in rows if "signature" in r]
+    # Find duplicate components before assigning any train/test memberships.
     duplicate = Groups([r["id"] for r in rows])
     for i, row in enumerate(rows):
         for other in rows[:i]:
@@ -180,6 +187,8 @@ def prepare(folder, public_manifest, metadata_path, output):
         kept.append(representative)
         excluded.extend({"id": r["id"], "reason": "Duplicate or public overlap with team image"}
                         for r in values if r is not representative)
+    # Link known related captures and app identities so a group travels together.
+    # Unknown app metadata still limits how much overlap this can detect.
     groups = Groups([r["id"] for r in kept])
     first = {}
     for row in kept:
@@ -195,6 +204,8 @@ def prepare(folder, public_manifest, metadata_path, output):
             eligible = (row["historical_partition"] == "train"
                         and row["group"] not in reserved_public | heldout_groups)
             row["partition"] = "supplement" if eligible else "public_reserved"
+    # Save the split and planned search together. The manifest digest detects
+    # later changes to labels, images, groups, and partition assignments.
     manifest = {"feature_version": VERSION, "seed": SEED, "rows": kept, "excluded": excluded}
     content = json.dumps(manifest, sort_keys=True).encode()
     manifest["manifest_sha256"] = hashlib.sha256(content).hexdigest()
@@ -222,6 +233,7 @@ def prepare(folder, public_manifest, metadata_path, output):
 
 
 def load_manifest(folder):
+    """Verify the frozen data hash and feature version before reusing a study."""
     path = Path(folder)
     manifest = json.loads((path / "manifest.json").read_text())
     protocol = json.loads((path / "protocol.json").read_text())

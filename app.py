@@ -24,6 +24,7 @@ if st.button("Classify images", type="primary", disabled=not folder.strip()):
         st.error(str(error))
     progress.empty()
 
+# Retain the completed predictions while users filter, page, and export the gallery.
 if "result" in st.session_state:
     result = st.session_state["result"]
     rows = result["items"]

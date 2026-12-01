@@ -90,6 +90,7 @@ def cached_features(rows, cache):
 
 
 def fold_rows(team, public, strategy, fold):
+    """Reuse the original team folds and apply the same public-group exclusion for B."""
     valid = [r for r in team if r["fold"] == fold]
     fitting = [r for r in team if r["fold"] != fold]
     if strategy == B:
@@ -104,6 +105,7 @@ def fold_rows(team, public, strategy, fold):
 
 
 def candidates(method):
+    """List the fixed search grid for each additional classifier."""
     if method == "random_forest":
         return [dict(n_estimators=200, max_depth=depth, min_samples_leaf=leaf,
                      max_features="sqrt") for depth, leaf in itertools.product([None, 12, 24], [1, 3])]
@@ -167,6 +169,7 @@ def holdouts(manifest, protocol):
 
 
 def run(study, output):
+    """Compare three classifiers on the frozen SVM representations and evaluation cohorts."""
     study, output = Path(study).resolve(), Path(output).resolve()
     if output == ROOT or ROOT not in output.parents or output.exists():
         raise ValueError("Choose a new, unused output directory inside this repository.")
@@ -350,6 +353,7 @@ def add_logistic(study, output):
     """Refit the original LR winners and extend this report without rerunning peers."""
     study, output = Path(study).resolve(), Path(output).resolve()
     model_root = ROOT / "data/classifier-benchmark-models" / output.name
+    # Stage the extension so failed fitting or verification preserves prior reports.
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         scratch = Path(temporary)
         draft = scratch / "report"
@@ -368,6 +372,7 @@ def add_logistic(study, output):
 
 
 def extend_logistic(study, output, model_root, staged_models):
+    """Replay the original best logistic configurations and score their full refits."""
     sys.addaudithook(offline)
     manifest, base_protocol = load_manifest(study)
     read = lambda name: json.loads((output / name).read_text())
@@ -395,6 +400,8 @@ def extend_logistic(study, output, model_root, staged_models):
     originals, new_cv, new_predictions, replays = {}, [], [], []
     for strategy in [A, B]:
         choices = [r for r in original["comparisons"][strategy] if r["config"]["algorithm"] == "logistic_regression"]
+        # Use the original logistic search winner, including its own feature settings.
+        # This compares selected pipelines alongside the fixed SVM-feature benchmark.
         originals[strategy] = max(choices, key=lambda r: (r["mean"], -r["std"], -r["mean_columns"]))
     protocol["logistic_extension"] = dict(previous_protocol_sha256=digest(output / "protocol.json"),
         previous_results_sha256=digest(output / "results.json"),
@@ -471,6 +478,7 @@ def extend_logistic(study, output, model_root, staged_models):
 
 
 def report(output, protocol, selection, scores, verification):
+    """Render the saved comparisons and methodological limits into a Markdown report."""
     lines = []
     def add(*text):
         for paragraph in text:

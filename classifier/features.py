@@ -24,6 +24,7 @@ OCR_BACKEND = "rapidocr"
 OCR = "RapidOCR-ONNXRuntime1.4.4/PP-OCRv4-default-cpu-v1"
 VERSION = f"v1.2/letterbox224/tiles1800-overlap160/{OCR}/{CLIP_SHA}/ort{ort.__version__}/PIL{PIL.__version__}"
 
+# This order matches the numeric vector assembled in extract and the model columns.
 NUMERIC = ["words","characters","digits","dates","times","currencies","urls","task_words","buy_words",
            "ocr_coverage","ocr_blocks","width","height","aspect","empty_text"]
 PATTERNS = [r"\d",r"\b(?:\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b",
@@ -83,6 +84,7 @@ def ocr_tile(tile):
     return lines
 
 def ocr(im):
+    """Read overlapping tiles of a tall screenshot and merge text in reading order."""
     width, height = im.size
     step, extent = 1640, 1800
     lines = []
@@ -113,8 +115,10 @@ def encoder():
     return ort.InferenceSession(str(weights), options, providers=["CPUExecutionProvider"])
 
 def visual(im):
+    """Encode the full screenshot as a normalized 512-value vector with frozen CLIP."""
     mean = np.array([0.48145466,0.4578275,0.40821073], dtype=np.float32)
     std = np.array([0.26862954,0.26130258,0.27577711], dtype=np.float32)
+    # Letterboxing retains the full screen before applying CLIP normalization.
     canvas = ImageOps.pad(im, (224,224), method=Image.Resampling.BICUBIC, color=(123,117,104))
     tensor = ((np.asarray(canvas, dtype=np.float32)/255-mean)/std).transpose(2,0,1)[None]
     v = encoder().run(["image_embeds"], {"pixel_values":tensor})[0][0]
@@ -123,9 +127,11 @@ def visual(im):
     return (v/np.linalg.norm(v)).tolist()
 
 def cache_key(digest):
+    """Bind cached features to both image bytes and the extraction version."""
     return hashlib.sha256((digest + VERSION).encode()).hexdigest()
 
 def extract(raw, cache, refresh=False):
+    """Build or reuse OCR text, CLIP coordinates, and the 15 numeric features."""
     digest = hashlib.sha256(raw).hexdigest()
     key = cache_key(digest)
     path = Path(cache)/(key+".json")
@@ -153,6 +159,8 @@ def extract(raw, cache, refresh=False):
     record["clip_seconds"] = time.perf_counter()-start
     if record["ocr"]["status"] == record["clip"]["status"] == "ok":
         s = record["ocr"]["text"]
+        # Count text patterns, approximate OCR box coverage, and image geometry.
+        # Coverage sums box areas and caps at one, so overlapping boxes can overcount.
         record["numeric"] = [len(s.split()),len(s),*(len(re.findall(p,s,re.I)) for p in PATTERNS),
                              min(1,sum(b["box"][2]*b["box"][3] for b in blocks)),len(blocks),
                              im.width,im.height,im.width/im.height,int(not s.strip())]
