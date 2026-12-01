@@ -6,7 +6,7 @@ The app uses local RapidOCR text extraction, a frozen CLIP image encoder, and a 
 
 ## Current development run
 
-[Read the detailed data-to-results report](reports/reviewed-public/REPORT.md).
+[Read the detailed data-to-results report](reports/reviewed-public/REPORT.md). The [classifier comparison](reports/classifier-benchmark/REPORT.md) gives validation and held-out results for linear SVM, logistic regression, RBF SVM, Random Forest, and Gaussian Naive Bayes.
 
 We compare two ways of constructing the prototype:
 

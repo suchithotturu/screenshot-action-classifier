@@ -1,0 +1,4886 @@
+{
+  "A_team_only": {
+    "linear_svm_reference": {
+      "team_test": {
+        "n": 61,
+        "correct": 53,
+        "accuracy": 0.8688524590163934,
+        "macro_f1": 0.7673687423687423,
+        "supported_macro_f1": 0.7673687423687423,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1-score": 0.5714285714285714,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1-score": 0.6666666666666666,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1-score": 0.8,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1-score": 0.9777777777777777,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1-score": 0.8,
+            "support": 5.0
+          },
+          "accuracy": 0.8688524590163934,
+          "macro avg": {
+            "precision": 0.7912914078674949,
+            "recall": 0.7541666666666667,
+            "f1-score": 0.7673687423687423,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.8564894952991888,
+            "recall": 0.8688524590163934,
+            "f1-score": 0.8591324886406854,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 68,
+        "accuracy": 0.6601941747572816,
+        "macro_f1": 0.4459089820619993,
+        "supported_macro_f1": 0.594545309415999,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            17,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            13,
+            1,
+            6,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            3,
+            0,
+            0,
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.4857142857142857,
+            "recall": 0.85,
+            "f1-score": 0.6181818181818182,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.3333333333333333,
+            "recall": 0.1111111111111111,
+            "f1-score": 0.16666666666666666,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.9642857142857143,
+            "recall": 0.9,
+            "f1-score": 0.9310344827586207,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1-score": 0.8888888888888888,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.4090909090909091,
+            "recall": 0.9,
+            "f1-score": 0.5625,
+            "support": 10.0
+          },
+          "accuracy": 0.6601941747572816,
+          "macro avg": {
+            "precision": 0.5240530303030303,
+            "recall": 0.47638888888888886,
+            "f1-score": 0.4459089820619993,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.7741142352792838,
+            "recall": 0.6601941747572816,
+            "f1-score": 0.6398889294687755,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 121,
+        "accuracy": 0.7378048780487805,
+        "macro_f1": 0.6604323925600016,
+        "supported_macro_f1": 0.6604323925600016,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            19,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            4,
+            0,
+            2,
+            0,
+            0,
+            1,
+            7
+          ],
+          [
+            13,
+            1,
+            11,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            3,
+            1,
+            0,
+            31,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            30,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            13
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.5,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.6129032258064516,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.5714285714285714,
+            "recall": 0.2857142857142857,
+            "f1-score": 0.38095238095238093,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 0.3793103448275862,
+            "f1-score": 0.55,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.9393939393939394,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9117647058823529,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3333333333333333,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.967741935483871,
+            "recall": 0.9375,
+            "f1-score": 0.9523809523809523,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.48148148148148145,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.6190476190476191,
+            "support": 15.0
+          },
+          "accuracy": 0.7378048780487805,
+          "macro avg": {
+            "precision": 0.7063152647830067,
+            "recall": 0.684988197865353,
+            "f1-score": 0.6604323925600016,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.800941867818343,
+            "recall": 0.7378048780487805,
+            "f1-score": 0.730143922545112,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "random_forest": {
+      "team_test": {
+        "n": 61,
+        "correct": 47,
+        "accuracy": 0.7704918032786885,
+        "macro_f1": 0.6159541847041847,
+        "supported_macro_f1": 0.6159541847041847,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            20,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.16666666666666666,
+            "recall": 0.25,
+            "f1-score": 0.2,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1-score": 0.5,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1-score": 0.75,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9523809523809523,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "f1-score": 0.7272727272727273,
+            "support": 5.0
+          },
+          "accuracy": 0.7704918032786885,
+          "macro avg": {
+            "precision": 0.6416666666666667,
+            "recall": 0.6198863636363636,
+            "f1-score": 0.6159541847041847,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.7885245901639346,
+            "recall": 0.7704918032786885,
+            "f1-score": 0.7680469803420622,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 60,
+        "accuracy": 0.5825242718446602,
+        "macro_f1": 0.333427240628052,
+        "supported_macro_f1": 0.44456965417073596,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            20,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            0,
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            3
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.4166666666666667,
+            "recall": 1.0,
+            "f1-score": 0.5882352941176471,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 0.6666666666666666,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.14814814814814814,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.9642857142857143,
+            "recall": 0.9,
+            "f1-score": 0.9310344827586207,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 0.75,
+            "recall": 0.3,
+            "f1-score": 0.42857142857142855,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.4444444444444444,
+            "recall": 0.8,
+            "f1-score": 0.5714285714285714,
+            "support": 10.0
+          },
+          "accuracy": 0.5825242718446602,
+          "macro avg": {
+            "precision": 0.4052579365079365,
+            "recall": 0.3854166666666667,
+            "f1-score": 0.333427240628052,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.6330713515179536,
+            "recall": 0.5825242718446602,
+            "f1-score": 0.5170028730161856,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 107,
+        "accuracy": 0.6524390243902439,
+        "macro_f1": 0.539458376442603,
+        "supported_macro_f1": 0.539458376442603,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            21,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            1,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            20,
+            0,
+            7,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            0,
+            30,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            3,
+            23,
+            3
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.3888888888888889,
+            "recall": 0.875,
+            "f1-score": 0.5384615384615384,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.6666666666666666,
+            "recall": 0.14285714285714285,
+            "f1-score": 0.23529411764705882,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 0.7777777777777778,
+            "recall": 0.2413793103448276,
+            "f1-score": 0.3684210526315789,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.967741935483871,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9090909090909091,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.7058823529411765,
+            "recall": 1.0,
+            "f1-score": 0.8275862068965517,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9583333333333334,
+            "recall": 0.71875,
+            "f1-score": 0.8214285714285714,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.5,
+            "recall": 0.8,
+            "f1-score": 0.6153846153846154,
+            "support": 15.0
+          },
+          "accuracy": 0.6524390243902439,
+          "macro avg": {
+            "precision": 0.6206613693864642,
+            "recall": 0.5793911637931034,
+            "f1-score": 0.539458376442603,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.7422588101592592,
+            "recall": 0.6524390243902439,
+            "f1-score": 0.6351652738650945,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "gaussian_nb": {
+      "team_test": {
+        "n": 61,
+        "correct": 45,
+        "accuracy": 0.7377049180327869,
+        "macro_f1": 0.604049654049654,
+        "supported_macro_f1": 0.604049654049654,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1-score": 0.5714285714285714,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1-score": 0.8,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1-score": 0.6666666666666666,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.7857142857142857,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.8461538461538461,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.6875,
+            "recall": 1.0,
+            "f1-score": 0.8148148148148148,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1-score": 0.3333333333333333,
+            "support": 5.0
+          },
+          "accuracy": 0.7377049180327869,
+          "macro avg": {
+            "precision": 0.8154017857142857,
+            "recall": 0.5625,
+            "f1-score": 0.604049654049654,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.7836651053864169,
+            "recall": 0.7377049180327869,
+            "f1-score": 0.7006051629002449,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 40,
+        "accuracy": 0.3883495145631068,
+        "macro_f1": 0.2655306333159091,
+        "supported_macro_f1": 0.35404084442121214,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            7,
+            5,
+            0,
+            0,
+            0,
+            1,
+            6,
+            1
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            3,
+            5,
+            9,
+            0,
+            0,
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            1,
+            1,
+            12,
+            0,
+            6,
+            5,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            2,
+            0,
+            4,
+            0
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.4375,
+            "recall": 0.35,
+            "f1-score": 0.3888888888888889,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.125,
+            "recall": 0.2222222222222222,
+            "f1-score": 0.16,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 0.9,
+            "recall": 0.375,
+            "f1-score": 0.5294117647058824,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.9230769230769231,
+            "recall": 0.4,
+            "f1-score": 0.5581395348837209,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 0.3225806451612903,
+            "recall": 1.0,
+            "f1-score": 0.4878048780487805,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 10.0
+          },
+          "accuracy": 0.3883495145631068,
+          "macro avg": {
+            "precision": 0.3385196960297767,
+            "recall": 0.2934027777777778,
+            "f1-score": 0.2655306333159091,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.605758389746802,
+            "recall": 0.3883495145631068,
+            "f1-score": 0.4227756792011494,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 85,
+        "accuracy": 0.5182926829268293,
+        "macro_f1": 0.434227971607625,
+        "supported_macro_f1": 0.434227971607625,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            8,
+            5,
+            0,
+            0,
+            1,
+            1,
+            8,
+            1
+          ],
+          [
+            2,
+            4,
+            1,
+            1,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            3,
+            5,
+            13,
+            0,
+            0,
+            3,
+            2,
+            3
+          ],
+          [
+            4,
+            1,
+            1,
+            15,
+            0,
+            7,
+            6,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            2,
+            0,
+            8,
+            1
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.47058823529411764,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3902439024390244,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.2222222222222222,
+            "recall": 0.2857142857142857,
+            "f1-score": 0.25,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 0.8666666666666667,
+            "recall": 0.4482758620689655,
+            "f1-score": 0.5909090909090909,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.8823529411764706,
+            "recall": 0.42857142857142855,
+            "f1-score": 0.5769230769230769,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.2857142857142857,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.4583333333333333,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.6111111111111112,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.5079365079365079,
+            "recall": 1.0,
+            "f1-score": 0.6736842105263158,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.16666666666666666,
+            "recall": 0.06666666666666667,
+            "f1-score": 0.09523809523809523,
+            "support": 15.0
+          },
+          "accuracy": 0.5182926829268293,
+          "macro avg": {
+            "precision": 0.47809582166199815,
+            "recall": 0.47657019704433495,
+            "f1-score": 0.434227971607625,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.5818590444307805,
+            "recall": 0.5182926829268293,
+            "f1-score": 0.4961674837993758,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "rbf_svm": {
+      "team_test": {
+        "n": 61,
+        "correct": 51,
+        "accuracy": 0.8360655737704918,
+        "macro_f1": 0.7133477633477633,
+        "supported_macro_f1": 0.7133477633477633,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.2857142857142857,
+            "recall": 0.5,
+            "f1-score": 0.36363636363636365,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1-score": 0.6666666666666666,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1-score": 0.5714285714285714,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1-score": 0.9777777777777777,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "f1-score": 0.7272727272727273,
+            "support": 5.0
+          },
+          "accuracy": 0.8360655737704918,
+          "macro avg": {
+            "precision": 0.7698628364389234,
+            "recall": 0.7041666666666666,
+            "f1-score": 0.7133477633477633,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.8650765366731155,
+            "recall": 0.8360655737704918,
+            "f1-score": 0.8359425638114163,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 63,
+        "accuracy": 0.6116504854368932,
+        "macro_f1": 0.42045236898178073,
+        "supported_macro_f1": 0.5606031586423743,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            19,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            6,
+            0,
+            0,
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1-score": 0.5714285714285714,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1-score": 0.3333333333333333,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.15384615384615385,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1-score": 0.8888888888888888,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1-score": 0.8235294117647058,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.47058823529411764,
+            "recall": 0.8,
+            "f1-score": 0.5925925925925926,
+            "support": 10.0
+          },
+          "accuracy": 0.6116504854368932,
+          "macro avg": {
+            "precision": 0.567156862745098,
+            "recall": 0.45069444444444445,
+            "f1-score": 0.42045236898178073,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.8029697315819532,
+            "recall": 0.6116504854368932,
+            "f1-score": 0.5723181148652307,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 114,
+        "accuracy": 0.6951219512195121,
+        "macro_f1": 0.6534763845440226,
+        "supported_macro_f1": 0.6534763845440226,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            22,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            19,
+            1,
+            7,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            7,
+            1,
+            0,
+            26,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            29,
+            1
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.38596491228070173,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.5432098765432098,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.7142857142857143,
+            "recall": 0.35714285714285715,
+            "f1-score": 0.47619047619047616,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 0.2413793103448276,
+            "f1-score": 0.3888888888888889,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.7428571428571429,
+            "f1-score": 0.8524590163934426,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9666666666666667,
+            "recall": 0.90625,
+            "f1-score": 0.9354838709677419,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.5217391304347826,
+            "recall": 0.8,
+            "f1-score": 0.631578947368421,
+            "support": 15.0
+          },
+          "accuracy": 0.6951219512195121,
+          "macro avg": {
+            "precision": 0.7610820529584832,
+            "recall": 0.6622036637931035,
+            "f1-score": 0.6534763845440226,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.8263571840523897,
+            "recall": 0.6951219512195121,
+            "f1-score": 0.691626311809427,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "team_test": {
+        "n": 61,
+        "correct": 52,
+        "accuracy": 0.8524590163934426,
+        "macro_f1": 0.7402146464646464,
+        "supported_macro_f1": 0.7402146464646464,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1-score": 0.6666666666666666,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1-score": 0.75,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1-score": 0.9777777777777777,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "f1-score": 0.7272727272727273,
+            "support": 5.0
+          },
+          "accuracy": 0.8524590163934426,
+          "macro avg": {
+            "precision": 0.7758152173913043,
+            "recall": 0.7291666666666667,
+            "f1-score": 0.7402146464646464,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.8681990971727251,
+            "recall": 0.8524590163934426,
+            "f1-score": 0.8529640668984932,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 63,
+        "accuracy": 0.6116504854368932,
+        "macro_f1": 0.39896284271284266,
+        "supported_macro_f1": 0.531950456950457,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            17,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            4,
+            0,
+            0,
+            26,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.41304347826086957,
+            "recall": 0.95,
+            "f1-score": 0.5757575757575758,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.5,
+            "recall": 0.1111111111111111,
+            "f1-score": 0.18181818181818182,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1-score": 0.2222222222222222,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.9285714285714286,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1-score": 0.75,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.4,
+            "recall": 0.8,
+            "f1-score": 0.5333333333333333,
+            "support": 10.0
+          },
+          "accuracy": 0.6116504854368932,
+          "macro avg": {
+            "precision": 0.5391304347826087,
+            "recall": 0.43159722222222224,
+            "f1-score": 0.39896284271284266,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.784086112283664,
+            "recall": 0.6116504854368932,
+            "f1-score": 0.5745177152944143,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 115,
+        "accuracy": 0.7012195121951219,
+        "macro_f1": 0.649339081490448,
+        "supported_macro_f1": 0.649339081490448,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            21,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            7
+          ],
+          [
+            17,
+            1,
+            8,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            4,
+            1,
+            0,
+            29,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            28,
+            1
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.40384615384615385,
+            "recall": 0.875,
+            "f1-score": 0.5526315789473685,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2857142857142857,
+            "f1-score": 0.4,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 0.27586206896551724,
+            "f1-score": 0.43243243243243246,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.8285714285714286,
+            "f1-score": 0.90625,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9655172413793104,
+            "recall": 0.875,
+            "f1-score": 0.9180327868852459,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.46153846153846156,
+            "recall": 0.8,
+            "f1-score": 0.5853658536585366,
+            "support": 15.0
+          },
+          "accuracy": 0.7012195121951219,
+          "macro avg": {
+            "precision": 0.749696065428824,
+            "recall": 0.6591851395730706,
+            "f1-score": 0.649339081490448,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.8191784736149748,
+            "recall": 0.7012195121951219,
+            "f1-score": 0.6980486915883128,
+            "support": 164.0
+          }
+        }
+      }
+    }
+  },
+  "B_team_plus_public": {
+    "linear_svm_reference": {
+      "team_test": {
+        "n": 61,
+        "correct": 50,
+        "accuracy": 0.819672131147541,
+        "macro_f1": 0.6720765345765345,
+        "supported_macro_f1": 0.6720765345765345,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1-score": 0.3333333333333333,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1-score": 0.5,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1-score": 0.6,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3333333333333333,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1-score": 0.9777777777777777,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1-score": 0.8,
+            "support": 5.0
+          },
+          "accuracy": 0.819672131147541,
+          "macro avg": {
+            "precision": 0.6933747412008281,
+            "recall": 0.6729166666666666,
+            "f1-score": 0.6720765345765345,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.8004785663374402,
+            "recall": 0.819672131147541,
+            "f1-score": 0.8027347879806895,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 88,
+        "accuracy": 0.8543689320388349,
+        "macro_f1": 0.6132881990913974,
+        "supported_macro_f1": 0.8177175987885299,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            18,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            29,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.8571428571428571,
+            "recall": 0.9,
+            "f1-score": 0.8780487804878049,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.5,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.5263157894736842,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 0.8695652173913043,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.851063829787234,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.9666666666666667,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9666666666666667,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1-score": 0.9473684210526315,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.7777777777777778,
+            "recall": 0.7,
+            "f1-score": 0.7368421052631579,
+            "support": 10.0
+          },
+          "accuracy": 0.8543689320388349,
+          "macro avg": {
+            "precision": 0.6213940648723257,
+            "recall": 0.6069444444444445,
+            "f1-score": 0.6132881990913974,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.8668951469711283,
+            "recall": 0.8543689320388349,
+            "f1-score": 0.8598587853696191,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 138,
+        "accuracy": 0.8414634146341463,
+        "macro_f1": 0.7566220935620926,
+        "supported_macro_f1": 0.7566220935620926,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            19,
+            0,
+            2,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1,
+            2,
+            0,
+            1,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            32,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            31,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.8260869565217391,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.8085106382978723,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.5384615384615384,
+            "recall": 0.5,
+            "f1-score": 0.5185185185185185,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 0.8620689655172413,
+            "recall": 0.8620689655172413,
+            "f1-score": 0.8620689655172413,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.9142857142857143,
+            "recall": 0.9142857142857143,
+            "f1-score": 0.9142857142857143,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3333333333333333,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.96875,
+            "recall": 0.96875,
+            "f1-score": 0.96875,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.7857142857142857,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.7586206896551724,
+            "support": 15.0
+          },
+          "accuracy": 0.8414634146341463,
+          "macro avg": {
+            "precision": 0.7535875992292316,
+            "recall": 0.7629297516420361,
+            "f1-score": 0.7566220935620926,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.8399406267115703,
+            "recall": 0.8414634146341463,
+            "f1-score": 0.8396920218896491,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "random_forest": {
+      "team_test": {
+        "n": 61,
+        "correct": 49,
+        "accuracy": 0.8032786885245902,
+        "macro_f1": 0.6719588744588745,
+        "supported_macro_f1": 0.6719588744588745,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            21,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1-score": 0.3333333333333333,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.5714285714285714,
+            "recall": 0.8,
+            "f1-score": 0.6666666666666666,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1-score": 0.5714285714285714,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3333333333333333,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.8461538461538461,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.88,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9545454545454546,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.9545454545454546,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "f1-score": 0.7272727272727273,
+            "support": 5.0
+          },
+          "accuracy": 0.8032786885245902,
+          "macro avg": {
+            "precision": 0.7131826506826507,
+            "recall": 0.6818181818181819,
+            "f1-score": 0.6719588744588745,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.811655557557197,
+            "recall": 0.8032786885245902,
+            "f1-score": 0.7912397984529133,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 86,
+        "accuracy": 0.8349514563106796,
+        "macro_f1": 0.5771117242609528,
+        "supported_macro_f1": 0.7694822990146036,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            17,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            23,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            29,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.8947368421052632,
+            "recall": 0.85,
+            "f1-score": 0.8717948717948718,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5714285714285714,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 0.8214285714285714,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.8846153846153846,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.9354838709677419,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9508196721311475,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1-score": 0.75,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.7142857142857143,
+            "recall": 0.5,
+            "f1-score": 0.5882352941176471,
+            "support": 10.0
+          },
+          "accuracy": 0.8349514563106796,
+          "macro avg": {
+            "precision": 0.6082418748484113,
+            "recall": 0.5677083333333333,
+            "f1-score": 0.5771117242609528,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.8477319983328192,
+            "recall": 0.8349514563106796,
+            "f1-score": 0.8321987079090748,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 135,
+        "accuracy": 0.823170731707317,
+        "macro_f1": 0.7453630846277906,
+        "supported_macro_f1": 0.7453630846277906,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            18,
+            0,
+            3,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            10,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            31,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            27,
+            0
+          ],
+          [
+            1,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            9
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "f1-score": 0.8,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.5263157894736842,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6060606060606061,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 0.8235294117647058,
+            "recall": 0.9655172413793104,
+            "f1-score": 0.8888888888888888,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.9393939393939394,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9117647058823529,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3333333333333333,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.8461538461538461,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.88,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9642857142857143,
+            "recall": 0.84375,
+            "f1-score": 0.9,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.6923076923076923,
+            "recall": 0.6,
+            "f1-score": 0.6428571428571429,
+            "support": 15.0
+          },
+          "accuracy": 0.823170731707317,
+          "macro avg": {
+            "precision": 0.7478078229819716,
+            "recall": 0.7511584051724138,
+            "f1-score": 0.7453630846277906,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.835954846583103,
+            "recall": 0.823170731707317,
+            "f1-score": 0.8254710250693034,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "gaussian_nb": {
+      "team_test": {
+        "n": 61,
+        "correct": 43,
+        "accuracy": 0.7049180327868853,
+        "macro_f1": 0.45717365967365964,
+        "supported_macro_f1": 0.45717365967365964,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.2222222222222222,
+            "recall": 0.5,
+            "f1-score": 0.3076923076923077,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "f1-score": 0.7272727272727273,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1-score": 0.8333333333333334,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.7857142857142857,
+            "recall": 1.0,
+            "f1-score": 0.88,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "accuracy": 0.7049180327868853,
+          "macro avg": {
+            "precision": 0.4236111111111111,
+            "recall": 0.5166666666666666,
+            "f1-score": 0.45717365967365964,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.6078584439240177,
+            "recall": 0.7049180327868853,
+            "f1-score": 0.6443096793916466,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 63,
+        "accuracy": 0.6116504854368932,
+        "macro_f1": 0.395752824411361,
+        "supported_macro_f1": 0.5276704325484813,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            16,
+            0,
+            2,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            10,
+            1,
+            11,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            4,
+            3,
+            0,
+            23,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            2,
+            1,
+            3,
+            1,
+            0,
+            0,
+            2,
+            1
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.45714285714285713,
+            "recall": 0.8,
+            "f1-score": 0.5818181818181818,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.2857142857142857,
+            "recall": 0.2222222222222222,
+            "f1-score": 0.25,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 0.6470588235294118,
+            "recall": 0.4583333333333333,
+            "f1-score": 0.5365853658536586,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.8846153846153846,
+            "recall": 0.7666666666666667,
+            "f1-score": 0.8214285714285714,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1-score": 0.8333333333333334,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.25,
+            "recall": 0.1,
+            "f1-score": 0.14285714285714285,
+            "support": 10.0
+          },
+          "accuracy": 0.6116504854368932,
+          "macro avg": {
+            "precision": 0.4048521331609567,
+            "recall": 0.4184027777777778,
+            "f1-score": 0.395752824411361,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.6157768559253425,
+            "recall": 0.6116504854368932,
+            "f1-score": 0.593875478850615,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 106,
+        "accuracy": 0.6463414634146342,
+        "macro_f1": 0.4999449219650458,
+        "supported_macro_f1": 0.4999449219650458,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            18,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            5,
+            2,
+            2,
+            2,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            11,
+            1,
+            15,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            4,
+            3,
+            0,
+            28,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            2,
+            1,
+            4,
+            2,
+            0,
+            0,
+            5,
+            1
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.4090909090909091,
+            "recall": 0.75,
+            "f1-score": 0.5294117647058824,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.2857142857142857,
+            "recall": 0.14285714285714285,
+            "f1-score": 0.19047619047619047,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 0.6521739130434783,
+            "recall": 0.5172413793103449,
+            "f1-score": 0.5769230769230769,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.8484848484848485,
+            "recall": 0.8,
+            "f1-score": 0.8235294117647058,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.7619047619047619,
+            "recall": 1.0,
+            "f1-score": 0.8648648648648649,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.25,
+            "recall": 0.06666666666666667,
+            "f1-score": 0.10526315789473684,
+            "support": 15.0
+          },
+          "accuracy": 0.6463414634146342,
+          "macro avg": {
+            "precision": 0.5259210897797855,
+            "recall": 0.513762315270936,
+            "f1-score": 0.4999449219650458,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.6253606547217364,
+            "recall": 0.6463414634146342,
+            "f1-score": 0.6164058635081062,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "rbf_svm": {
+      "team_test": {
+        "n": 61,
+        "correct": 50,
+        "accuracy": 0.819672131147541,
+        "macro_f1": 0.6789141414141413,
+        "supported_macro_f1": 0.6789141414141413,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1-score": 0.5,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 0.5,
+            "recall": 0.4,
+            "f1-score": 0.4444444444444444,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1-score": 0.9777777777777777,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1-score": 0.8,
+            "support": 5.0
+          },
+          "accuracy": 0.819672131147541,
+          "macro avg": {
+            "precision": 0.698731884057971,
+            "recall": 0.6791666666666667,
+            "f1-score": 0.6789141414141413,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.8176526490852933,
+            "recall": 0.819672131147541,
+            "f1-score": 0.8127670144063587,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 86,
+        "accuracy": 0.8349514563106796,
+        "macro_f1": 0.6045550988757085,
+        "supported_macro_f1": 0.8060734651676115,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            17,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            28,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.7727272727272727,
+            "recall": 0.85,
+            "f1-score": 0.8095238095238095,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.5833333333333334,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.6666666666666666,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 0.8,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8163265306122449,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.9655172413793104,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9491525423728814,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1-score": 0.8888888888888888,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.8571428571428571,
+            "recall": 0.6,
+            "f1-score": 0.7058823529411765,
+            "support": 10.0
+          },
+          "accuracy": 0.8349514563106796,
+          "macro avg": {
+            "precision": 0.6223400880728467,
+            "recall": 0.5993055555555555,
+            "f1-score": 0.6045550988757085,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.8489465171587703,
+            "recall": 0.8349514563106796,
+            "f1-score": 0.8369378797539531,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 136,
+        "accuracy": 0.8292682926829268,
+        "macro_f1": 0.7700333566966426,
+        "supported_macro_f1": 0.7700333566966426,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            19,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            1,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            2,
+            30,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            30,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.6785714285714286,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.7307692307692307,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.6,
+            "recall": 0.6428571428571429,
+            "f1-score": 0.6206896551724138,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 0.8064516129032258,
+            "recall": 0.8620689655172413,
+            "f1-score": 0.8333333333333334,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.9090909090909091,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8823529411764706,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.967741935483871,
+            "recall": 0.9375,
+            "f1-score": 0.9523809523809523,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.8333333333333334,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.7407407407407407,
+            "support": 15.0
+          },
+          "accuracy": 0.8292682926829268,
+          "macro avg": {
+            "precision": 0.786898652422846,
+            "recall": 0.7614044540229885,
+            "f1-score": 0.7700333566966426,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.8345044805705701,
+            "recall": 0.8292682926829268,
+            "f1-score": 0.8296612067440245,
+            "support": 164.0
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "team_test": {
+        "n": 61,
+        "correct": 51,
+        "accuracy": 0.8360655737704918,
+        "macro_f1": 0.7095202020202019,
+        "supported_macro_f1": 0.7095202020202019,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 4.0
+          },
+          "article_reading": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1-score": 0.6666666666666666,
+            "support": 5.0
+          },
+          "chat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "map_place": {
+            "precision": 0.5,
+            "recall": 0.4,
+            "f1-score": 0.4444444444444444,
+            "support": 5.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1-score": 0.96,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.9565217391304348,
+            "recall": 1.0,
+            "f1-score": 0.9777777777777777,
+            "support": 22.0
+          },
+          "social_meme": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "f1-score": 0.7272727272727273,
+            "support": 5.0
+          },
+          "accuracy": 0.8360655737704918,
+          "macro avg": {
+            "precision": 0.7245331661092531,
+            "recall": 0.7041666666666666,
+            "f1-score": 0.7095202020202019,
+            "support": 61.0
+          },
+          "weighted avg": {
+            "precision": 0.8230120437889503,
+            "recall": 0.8360655737704918,
+            "f1-score": 0.8266070541480377,
+            "support": 61.0
+          }
+        }
+      },
+      "public_test": {
+        "n": 103,
+        "correct": 87,
+        "accuracy": 0.8446601941747572,
+        "macro_f1": 0.6044859597532145,
+        "supported_macro_f1": 0.8059812796709527,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            17,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            6,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            29,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.8095238095238095,
+            "recall": 0.85,
+            "f1-score": 0.8292682926829268,
+            "support": 20.0
+          },
+          "article_reading": {
+            "precision": 0.5454545454545454,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6,
+            "support": 9.0
+          },
+          "chat": {
+            "precision": 0.8695652173913043,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.851063829787234,
+            "support": 24.0
+          },
+          "map_place": {
+            "precision": 0.9666666666666667,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9666666666666667,
+            "support": 30.0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "shopping_product": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1-score": 0.8888888888888888,
+            "support": 10.0
+          },
+          "social_meme": {
+            "precision": 0.7,
+            "recall": 0.7,
+            "f1-score": 0.7,
+            "support": 10.0
+          },
+          "accuracy": 0.8446601941747572,
+          "macro avg": {
+            "precision": 0.6114012798795407,
+            "recall": 0.6020833333333333,
+            "f1-score": 0.6044859597532145,
+            "support": 103.0
+          },
+          "weighted avg": {
+            "precision": 0.8540692457957125,
+            "recall": 0.8446601941747572,
+            "f1-score": 0.8475707442470004,
+            "support": 103.0
+          }
+        }
+      },
+      "combined_diagnostic": {
+        "n": 164,
+        "correct": 138,
+        "accuracy": 0.8414634146341463,
+        "macro_f1": 0.7742502422604574,
+        "supported_macro_f1": 0.7742502422604574,
+        "classes": [
+          "app_screen",
+          "article_reading",
+          "chat",
+          "map_place",
+          "other",
+          "receipt_confirmation",
+          "shopping_product",
+          "social_meme"
+        ],
+        "matrix": [
+          [
+            19,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            31,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            30,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11
+          ]
+        ],
+        "per_class": {
+          "app_screen": {
+            "precision": 0.76,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.7755102040816326,
+            "support": 24.0
+          },
+          "article_reading": {
+            "precision": 0.6,
+            "recall": 0.6428571428571429,
+            "f1-score": 0.6206896551724138,
+            "support": 14.0
+          },
+          "chat": {
+            "precision": 0.8928571428571429,
+            "recall": 0.8620689655172413,
+            "f1-score": 0.8771929824561403,
+            "support": 29.0
+          },
+          "map_place": {
+            "precision": 0.9117647058823529,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.8985507246376812,
+            "support": 35.0
+          },
+          "other": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "receipt_confirmation": {
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1-score": 0.96,
+            "support": 12.0
+          },
+          "shopping_product": {
+            "precision": 0.967741935483871,
+            "recall": 0.9375,
+            "f1-score": 0.9523809523809523,
+            "support": 32.0
+          },
+          "social_meme": {
+            "precision": 0.6875,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.7096774193548387,
+            "support": 15.0
+          },
+          "accuracy": 0.8414634146341463,
+          "macro avg": {
+            "precision": 0.7803675884125363,
+            "recall": 0.7733092159277504,
+            "f1-score": 0.7742502422604574,
+            "support": 164.0
+          },
+          "weighted avg": {
+            "precision": 0.8433035784216248,
+            "recall": 0.8414634146341463,
+            "f1-score": 0.8416531932343472,
+            "support": 164.0
+          }
+        }
+      }
+    }
+  }
+}

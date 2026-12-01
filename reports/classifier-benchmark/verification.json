@@ -1,0 +1,99 @@
+{
+  "existing_files_unchanged": 73,
+  "cached_feature_files_unchanged": 940,
+  "selection_locked_before_test": true,
+  "saved_replays": [
+    {
+      "strategy": "A_team_only",
+      "method": "linear_svm_reference",
+      "n": 164,
+      "original_predictions_exact": true,
+      "original_metrics_exact": true
+    },
+    {
+      "strategy": "A_team_only",
+      "method": "random_forest",
+      "n": 164,
+      "saved_predictions_exact": true,
+      "artifact": "data/classifier-benchmark-models/classifier-benchmark/A_team_only/random_forest/classifier.joblib",
+      "sha256": "17c675084f9286a0c6d75053e4ffb375c5a41843868e37e30a1966da92045516"
+    },
+    {
+      "strategy": "A_team_only",
+      "method": "gaussian_nb",
+      "n": 164,
+      "saved_predictions_exact": true,
+      "artifact": "data/classifier-benchmark-models/classifier-benchmark/A_team_only/gaussian_nb/classifier.joblib",
+      "sha256": "21eb034e0bb5b38cd3ecf7f4a991d7e2c678d192df8ffeb3ebd8ec95e8cb2181"
+    },
+    {
+      "strategy": "A_team_only",
+      "method": "rbf_svm",
+      "n": 164,
+      "saved_predictions_exact": true,
+      "artifact": "data/classifier-benchmark-models/classifier-benchmark/A_team_only/rbf_svm/classifier.joblib",
+      "sha256": "debff9d4b1d5d5962e55a0b7f5715e50ed5b59ff5411de43a6513b2cb54d7c69"
+    },
+    {
+      "strategy": "B_team_plus_public",
+      "method": "linear_svm_reference",
+      "n": 164,
+      "original_predictions_exact": true,
+      "original_metrics_exact": true
+    },
+    {
+      "strategy": "B_team_plus_public",
+      "method": "random_forest",
+      "n": 164,
+      "saved_predictions_exact": true,
+      "artifact": "data/classifier-benchmark-models/classifier-benchmark/B_team_plus_public/random_forest/classifier.joblib",
+      "sha256": "6788f0d760011d97d1c940d744898be6bfa4d40cd066ef64312640040de6cdb2"
+    },
+    {
+      "strategy": "B_team_plus_public",
+      "method": "gaussian_nb",
+      "n": 164,
+      "saved_predictions_exact": true,
+      "artifact": "data/classifier-benchmark-models/classifier-benchmark/B_team_plus_public/gaussian_nb/classifier.joblib",
+      "sha256": "ba18380ead685df5cdf42b53e19f43c35128109a6c7b574443ed68eb2b34bf69"
+    },
+    {
+      "strategy": "B_team_plus_public",
+      "method": "rbf_svm",
+      "n": 164,
+      "saved_predictions_exact": true,
+      "artifact": "data/classifier-benchmark-models/classifier-benchmark/B_team_plus_public/rbf_svm/classifier.joblib",
+      "sha256": "7ef0785c11b864715545aa212a26da8147eca95b7b78de4d60aece6fa233d7ba"
+    }
+  ],
+  "qwen_calls": 0,
+  "network_calls": 0,
+  "ocr_extractions": 0,
+  "clip_extractions": 0,
+  "elapsed_seconds": 42.76926333300071,
+  "logistic_extension": {
+    "original_validation_reproduced": true,
+    "selection_locked_before_test": true,
+    "existing_files_unchanged": 85,
+    "cached_features_unchanged": 940,
+    "existing_comparisons_exact": true,
+    "model_replays": [
+      {
+        "strategy": "A_team_only",
+        "n": 164,
+        "artifact": "data/classifier-benchmark-models/classifier-benchmark/A_team_only/logistic_regression/classifier.joblib",
+        "sha256": "8a19c5a0df3d6875768fbc415b21a3301d439a1c7d51c90bd947599f877c5e4d",
+        "saved_predictions_exact": true
+      },
+      {
+        "strategy": "B_team_plus_public",
+        "n": 164,
+        "artifact": "data/classifier-benchmark-models/classifier-benchmark/B_team_plus_public/logistic_regression/classifier.joblib",
+        "sha256": "4374008db180a977fd5ca36601dcb3bdff4fa96069aba80646c19dd4b7d88bd5",
+        "saved_predictions_exact": true
+      }
+    ],
+    "new_searches": 0,
+    "qwen_calls": 0
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "supplementary-classifier-benchmark-v1",
+  "seed": 513,
+  "base_manifest_sha256": "838860d1b4a05330efbd18b91e8f61af60b829176a8d4fb7ae4135b9fcb31851",
+  "feature_version": "v1.2/letterbox224/tiles1800-overlap160/RapidOCR-ONNXRuntime1.4.4/PP-OCRv4-default-cpu-v1/583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299/ort1.23.2/PIL13.0.0",
+  "base_commit": "68e2b6d619a9d7b1e421a2a035ac91e2160a2454",
+  "feature_policy": "Freeze each A/B winner's feature blocks and weights; train-fit transforms in each original fold",
+  "representation_selection": "Inherited from prior SVM selection on these same validation folds; conditional exploratory comparison",
+  "configurations": {
+    "A_team_only": {
+      "condition": "word_clip",
+      "text_weight": 1.0,
+      "algorithm": "linear_svm",
+      "C": 1.0
+    },
+    "B_team_plus_public": {
+      "condition": "word_char_clip_numeric",
+      "text_weight": 0.5,
+      "algorithm": "linear_svm",
+      "C": 10.0
+    }
+  },
+  "algorithms": {
+    "random_forest": [
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt"
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt"
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 24,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 24,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt"
+      }
+    ],
+    "gaussian_nb": [
+      {
+        "var_smoothing": 1e-11
+      },
+      {
+        "var_smoothing": 1e-09
+      },
+      {
+        "var_smoothing": 1e-07
+      }
+    ],
+    "rbf_svm": [
+      {
+        "C": 0.1,
+        "gamma": "scale"
+      },
+      {
+        "C": 0.1,
+        "gamma": 0.1
+      },
+      {
+        "C": 0.1,
+        "gamma": 1.0
+      },
+      {
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      {
+        "C": 1.0,
+        "gamma": 0.1
+      },
+      {
+        "C": 1.0,
+        "gamma": 1.0
+      },
+      {
+        "C": 10.0,
+        "gamma": "scale"
+      },
+      {
+        "C": 10.0,
+        "gamma": 0.1
+      },
+      {
+        "C": 10.0,
+        "gamma": 1.0
+      }
+    ]
+  },
+  "selection": "Mean of 3 team-validation macro-F1 scores, smaller standard deviation, original candidate order",
+  "weights": "Base public mass is 0.5 times team training mass, then balance classes and normalize total weight to team training count.",
+  "evaluation_counts": {
+    "team_test": 61,
+    "public_test": 103
+  },
+  "holdout_role": "Same repeatedly used internal team/public holdouts; not new independent evidence",
+  "application_policy": "No publishing or deployment changes",
+  "cache_policy": "Read-only; fail if missing",
+  "qwen_calls": 0,
+  "network_calls": 0,
+  "ocr_extractions": 0,
+  "clip_extractions": 0,
+  "environment": {
+    "python": "3.12.16",
+    "sklearn": "1.7.2",
+    "numpy": "2.5.5"
+  },
+  "logistic_extension": {
+    "previous_protocol_sha256": "343c185ff54b7fa220de54d43edc8f66a713f342b74072540cb1b8cc7c15978e",
+    "previous_results_sha256": "5e04d51b2d223a0336f59736ac140eac29c8110cdd66bd7aad4bb1318996fec4",
+    "original_selection_sha256": "e3f898b333f1fcad344a7824f2c5bc2badac0724be013a467100c4aa60fa1912",
+    "policy": "Refit original validation-selected logistic configurations; no new search or test-driven choices",
+    "configurations": {
+      "A_team_only": {
+        "condition": "word_char_clip",
+        "text_weight": 1.0,
+        "algorithm": "logistic_regression",
+        "C": 10.0
+      },
+      "B_team_plus_public": {
+        "condition": "word_char_clip_numeric",
+        "text_weight": 1.0,
+        "algorithm": "logistic_regression",
+        "C": 10.0
+      }
+    }
+  }
+}
